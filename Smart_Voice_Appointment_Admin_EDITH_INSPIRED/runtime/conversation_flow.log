@@ -1,0 +1,46 @@
+[2026-12-25 18:41:41] [FIXED GREETING] Using pre-generated welcome audio when available; no model wording delay
+[2026-12-25 18:41:41] [AI -> PATIENT] Hello, I'm your appointment booking assistant. I'll help you request an OPD appointment. Please hold the button while you speak, then release it when you're finished. To begin, what health concern would you like help with today?
+[2026-12-25 18:41:59] [PATIENT -> AI] I have
+[2026-12-25 18:41:59] [BOOKING QUESTION] question=2/10 step=symptom_duration
+[2026-12-25 18:41:59] [FIXED BOOKING QUESTION] step=symptom_duration; serving cached question audio when available
+[2026-12-25 18:41:59] [AI -> PATIENT] How long have you been experiencing this, since today, for a few days, or longer?
+[2026-12-25 18:42:07] [PATIENT -> AI] today
+[2026-12-25 18:42:07] [NLP INTENT] intent=booking_slot_fill; confidence=0.87; candidate_slots=['symptom_duration']
+[2026-12-25 18:42:07] [BOOKING QUESTION] question=3/10 step=first_visit
+[2026-12-25 18:42:07] [FIXED BOOKING QUESTION] step=first_visit; serving cached question audio when available
+[2026-12-25 18:42:07] [AI -> PATIENT] Have you visited this hospital before? Please say yes or no.
+[2026-12-25 18:42:16] [PATIENT -> AI] no
+[2026-12-25 18:42:16] [BOOKING QUESTION] question=4/10 step=name
+[2026-12-25 18:42:16] [FIXED BOOKING QUESTION] step=name; serving cached question audio when available
+[2026-12-25 18:42:16] [AI -> PATIENT] What is the patient's full name, please?
+[2026-12-25 18:42:23] [PATIENT -> AI] jahir
+[2026-12-25 18:42:23] [NLP INTENT] intent=booking_slot_fill; confidence=0.87; candidate_slots=['patient_name']
+[2026-12-25 18:42:23] [BOOKING QUESTION] question=5/10 step=phone
+[2026-12-25 18:42:23] [FIXED BOOKING QUESTION] step=phone; serving cached question audio when available
+[2026-12-25 18:42:23] [AI -> PATIENT] What is the best ten-digit mobile number to reach you on? You can say it all at once or in groups.
+[2026-12-25 18:42:40] [PATIENT -> AI] [mobile answer received; digits detected=10]
+[2026-12-25 18:42:40] [NLP INTENT] intent=booking_slot_fill; confidence=0.87; candidate_slots=['phone']
+[2026-12-25 18:42:40] [BOOKING QUESTION] question=6/10 step=specific_doctor
+[2026-12-25 18:42:40] [FIXED BOOKING QUESTION] step=specific_doctor; serving cached question audio when available
+[2026-12-25 18:42:40] [AI -> PATIENT] Would you like to request a particular doctor? Please say yes or no.
+[2026-12-25 18:42:48] [PATIENT -> AI] no
+[2026-12-25 18:42:48] [BOOKING QUESTION] question=7/10 step=date
+[2026-12-25 18:42:48] [FIXED BOOKING QUESTION] step=date; serving cached question audio when available
+[2026-12-25 18:42:48] [AI -> PATIENT] What future date would work best for your appointment? You can say today, tomorrow, a weekday, or a full date.
+[2026-12-25 18:42:58] [PATIENT -> AI] tomorrow
+[2026-12-25 18:42:58] [NLP INTENT] intent=booking_slot_fill; confidence=0.87; candidate_slots=['appointment_date']
+[2026-12-25 18:42:58] [BOOKING QUESTION] question=8/10 step=time
+[2026-12-25 18:42:58] [FIXED BOOKING QUESTION] step=time; serving cached question audio when available
+[2026-12-25 18:42:58] [AI -> PATIENT] What time would suit you best? Please include AM or PM, for example ten AM or three-thirty PM.
+[2026-12-25 18:43:09] [PATIENT -> AI] 10:00
+[2026-12-25 18:43:09] [NLP INTENT] intent=booking_slot_fill; confidence=0.87; candidate_slots=['appointment_time']
+[2026-12-25 18:43:09] [BOOKING QUESTION] question=9/10 step=confirm
+[2026-12-25 18:43:09] [SLOT AVAILABLE] date=2026-12-26 time=10:00 AM mode=DEMO
+[2026-12-25 18:43:09] [PUTER TRANSITION FALLBACK] step=confirm reason=RuntimeError: Puter bridge is not connected. Open the Puter Gemini bridge page and click Enable Puter AI.; continuing with local booking prompt
+[2026-12-25 18:43:09] [AI -> PATIENT] Let me check the details: the health concern is I have; the duration is today; the patient's name is jahir; the mobile number ends in 3795; previous visit: No; doctor preference: No preference; requested date: 2026-12-26; requested time: 10:00 AM. Is everything correct, and may I submit this appointment request?
+[2026-12-25 18:43:49] [PATIENT -> AI] [no clear speech detected]
+[2026-12-25 18:43:49] [PUTER RETRY FALLBACK] step=confirm; RuntimeError: Puter bridge is not connected. Open the Puter Gemini bridge page and click Enable Puter AI.; continuing locally
+[2026-12-25 18:43:49] [OFFLINE BOOKING FALLBACK] step=confirm; validation retry handled locally
+[2026-12-25 18:43:49] [AI -> PATIENT] Sorry, I didn't catch a clear yes or no. Is everything correct, and may I submit this appointment request?
+[2026-12-25 18:44:04] [PATIENT -> AI] યસ
+[2026-12-25 18:44:04] [AI -> PATIENT] Thanks, your appointment request has been submitted. Your reference number is REQ-261225-79782. The hospital will review it and confirm the doctor and final appointment time.

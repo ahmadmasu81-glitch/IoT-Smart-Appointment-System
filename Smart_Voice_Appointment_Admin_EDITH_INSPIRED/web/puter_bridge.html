@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Voice Appointment — Puter Gemini Bridge</title>
+<script src="https://js.puter.com/v2/"></script>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101d30;--border:#26384e;--text:#eef5ff;--muted:#a3b4c9;--blue:#4f8cff;--teal:#33d6bd;--green:#2bd576;--amber:#ffcc66;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 450px at 20% -10%,#18345a 0%,transparent 70%),var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(760px,100%)}.top{display:flex;align-items:center;gap:14px;margin-bottom:24px}.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(140deg,var(--blue),var(--teal));display:grid;place-items:center;color:#061426;font-weight:900;font-size:20px;box-shadow:0 10px 32px #17517a55}h1{font-size:clamp(23px,4vw,31px);line-height:1.15;margin:0 0 5px}p{margin:0;color:var(--muted)}.tag{display:inline-flex;gap:8px;align-items:center;padding:7px 11px;background:#152b3d;border:1px solid var(--border);border-radius:99px;color:#b8e9ff;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.card{background:linear-gradient(150deg,#12223a,#0c1828);border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:0 24px 80px #0004}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.status{display:flex;align-items:center;gap:10px;color:var(--muted)}.dot{width:10px;height:10px;border-radius:50%;background:#65758b;box-shadow:0 0 0 4px #65758b25}.dot.ok{background:var(--green);box-shadow:0 0 0 4px #2bd57625}.dot.wait{background:var(--amber);box-shadow:0 0 0 4px #ffcc6625}.dot.bad{background:var(--red);box-shadow:0 0 0 4px #ff727225}.model{margin-top:18px;padding:13px 15px;border-radius:13px;border:1px solid #28415d;background:#091625}.model small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.model strong{font-weight:650;overflow-wrap:anywhere}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}button{border:0;border-radius:12px;padding:12px 16px;font:600 14px system-ui;cursor:pointer;transition:transform .15s,opacity .15s}button:hover{transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{background:linear-gradient(120deg,#5e93ff,#35d2c0);color:#061526}.secondary{background:#1b2d44;color:var(--text);border:1px solid #334a63}.explain{margin-top:18px;padding-top:18px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}.explain strong{color:#eaf4ff}.eventlog{margin-top:16px;max-height:200px;overflow:auto;background:#07111c;border:1px solid #1d3147;border-radius:12px;padding:12px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#a8c0d8;white-space:pre-wrap;overflow-wrap:anywhere}.footer{font-size:12px;color:#8095ae;margin-top:14px;text-align:center}a{color:#8cbdff}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="logo">AI</div><div><h1>Puter Gemini Bridge</h1><p>Connect the local appointment backend to Gemini via Puter.js.</p></div></div>
+  <div class="tag">No Google Gemini API key</div>
+  <section class="card" style="margin-top:16px">
+    <div class="row"><h2 style="margin:0;font-size:18px">Bridge status</h2><div class="status"><span class="dot" id="dot"></span><span id="statusText">Waiting for you to enable Puter AI</span></div></div>
+    <div class="model"><small>Model routed through Puter.js</small><strong id="modelText">__PUTER_MODEL__</strong></div>
+    <div class="buttons"><button class="primary" id="enableBtn">Enable Puter AI</button><button class="secondary" id="testBtn" disabled>Test Gemini response</button><button class="secondary" id="pauseBtn" disabled>Pause bridge</button></div>
+    <p id="detail">Click Enable once before testing voice booking. Puter may create a temporary account or show an authorization prompt.</p>
+    <div class="eventlog" id="eventLog">Bridge page loaded. The page must stay open while the device is being used.</div>
+    <div class="explain"><strong>How it works:</strong> The Python backend sends patient side-questions, unexpected answers, and accepted answers that need a natural next-question prompt to this page. Python validates and records every booking field first; Puter only answers questions or phrases the next single question. It cannot change, skip, submit, confirm, or cancel booking data. The page must stay open for AI-generated transitions.<br><br><strong>Privacy:</strong> The full mobile number is not included in the context sent for question answering; only the last four digits may be included. Keep this page on the local computer.</div>
+  </section>
+  <div class="footer">Keep this browser tab open. If the browser or internet is disconnected, extra AI Q&amp;A will fall back and the booking step will be preserved.</div>
+</main>
+<script>
+(() => {
+  const TOKEN = "__PUTER_BRIDGE_TOKEN__";
+  const MODEL = "__PUTER_MODEL__";
+  const headers = {"Content-Type":"application/json", "X-Puter-Bridge-Token":TOKEN};
+  const dot = document.getElementById('dot');
+  const statusText = document.getElementById('statusText');
+  const detail = document.getElementById('detail');
+  const logNode = document.getElementById('eventLog');
+  const enableBtn = document.getElementById('enableBtn');
+  const testBtn = document.getElementById('testBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  let enabled = false, working = false, pollTimer = null, heartbeatTimer = null;
+  function state(kind, text) { dot.className = 'dot ' + (kind || ''); statusText.textContent = text; }
+  function log(text) {
+    const time = new Date().toLocaleTimeString();
+    logNode.textContent += `\n[${time}] ${text}`;
+    logNode.scrollTop = logNode.scrollHeight;
+  }
+  function extractText(response) {
+    if (typeof response === 'string') return response.trim();
+    const content = response?.message?.content ?? response?.content ?? response?.text ?? '';
+    if (typeof content === 'string') return content.trim();
+    if (Array.isArray(content)) return content.map(x => typeof x === 'string' ? x : (x?.text || '')).join(' ').trim();
+    return '';
+  }
+  async function postResult(jobId, payload) {
+    const res = await fetch(`/api/puter/jobs/${encodeURIComponent(jobId)}/result`, {
+      method:'POST', headers, body:JSON.stringify(payload), cache:'no-store'
+    });
+    if (!res.ok) throw new Error(`Backend result post failed (HTTP ${res.status})`);
+  }
+  async function processJob(job) {
+    working = true;
+    state('wait', 'Gemini is answering…');
+    const turnKind = job.turn_kind || 'patient_question';
+    log(turnKind === 'greeting'
+      ? `Generating a natural welcome and opening question with ${job.model || MODEL}.`
+      : turnKind === 'booking_transition'
+        ? `Generating the next natural booking question with ${job.model || MODEL}.`
+        : `Understanding the patient turn and continuing the current booking conversation with ${job.model || MODEL}.`);
+    try {
+      if (!window.puter?.ai?.chat) throw new Error('Puter.js is not loaded. Check internet access and reload this page.');
+      const response = await window.puter.ai.chat(job.prompt, {
+        model: job.model || MODEL,
+        normalize: true,
+        max_tokens: 180
+      });
+      const answer = extractText(response);
+      if (!answer) throw new Error('Puter returned an empty text response.');
+      await postResult(job.job_id, {answer});
+      log(`${turnKind === 'greeting' ? 'Greeting' : turnKind === 'booking_transition' ? 'Next question' : 'Answer and booking continuation'} delivered to backend (${answer.length} characters).`);
+      state('ok', 'Connected — waiting for patient questions');
+    } catch (error) {
+      const message = String(error?.message || error || 'Unknown Puter.js error').slice(0, 450);
+      log(`AI request failed: ${message}`);
+      try { await postResult(job.job_id, {error:message}); } catch (postError) { log(`Could not return error to backend: ${postError.message || postError}`); }
+      state('bad', 'AI response failed — check the log');
+    } finally {
+      working = false;
+    }
+  }
+  async function pollNext() {
+    if (!enabled) return;
+    try {
+      if (!working) {
+        const res = await fetch('/api/puter/next-job', {headers:{'X-Puter-Bridge-Token':TOKEN}, cache:'no-store'});
+        if (!res.ok) throw new Error(`Backend queue unavailable (HTTP ${res.status})`);
+        const data = await res.json();
+        if (data.job) await processJob(data.job);
+      }
+    } catch (error) {
+      state('bad', 'Backend connection lost');
+      log(error.message || String(error));
+    } finally {
+      if (enabled) pollTimer = setTimeout(pollNext, 350);
+    }
+  }
+  async function heartbeat() {
+    if (!enabled) return;
+    try {
+      const res = await fetch('/api/puter/heartbeat', {headers:{'X-Puter-Bridge-Token':TOKEN}, cache:'no-store'});
+      if (!res.ok) throw new Error(`Heartbeat failed (HTTP ${res.status})`);
+    } catch (error) { state('bad', 'Backend connection lost'); }
+  }
+  async function enable() {
+    enableBtn.disabled = true;
+    state('wait', 'Enabling Puter AI…');
+    detail.textContent = 'Connecting to Puter. If a sign-in/temporary-account window appears, complete it and return here.';
+    try {
+      if (!window.puter?.ai?.chat) throw new Error('Puter.js did not load. Check internet access, then reload this page.');
+      // Run sign-in from this button gesture; Puter can create a temporary user without a full sign-up.
+      if (window.puter.auth?.isSignedIn && !(await window.puter.auth.isSignedIn())) {
+        await window.puter.auth.signIn({attempt_temp_user_creation:true});
+      }
+      enabled = true;
+      enableBtn.textContent = 'Puter AI enabled';
+      testBtn.disabled = false;
+      pauseBtn.disabled = false;
+      state('ok', 'Connected — waiting for patient questions');
+      detail.textContent = 'Bridge is active. Leave this tab open while the ESP32 appointment device is running.';
+      log('Puter bridge enabled. No Gemini API key is configured or sent.');
+      await heartbeat();
+      heartbeatTimer = setInterval(heartbeat, 3000);
+      pollNext();
+    } catch (error) {
+      enableBtn.disabled = false;
+      state('bad', 'Could not enable Puter AI');
+      detail.textContent = String(error?.message || error || 'Puter setup failed');
+      log(`Enable failed: ${detail.textContent}`);
+    }
+  }
+  async function testModel() {
+    testBtn.disabled = true;
+    state('wait', 'Testing Gemini through Puter…');
+    try {
+      const response = await window.puter.ai.chat('Reply with exactly PUTER_GEMINI_OK and no other words.', {model:MODEL, normalize:true, max_tokens:12});
+      const text = extractText(response);
+      if (!text) throw new Error('Puter returned an empty text response.');
+      log(`Test successful: ${text}`);
+      state('ok', 'Puter Gemini is responding');
+    } catch (error) {
+      log(`Test failed: ${String(error?.message || error).slice(0,450)}`);
+      state('bad', 'Test failed — see event log');
+    } finally { testBtn.disabled = !enabled; }
+  }
+  function pause() {
+    enabled = false;
+    if (pollTimer) clearTimeout(pollTimer);
+    if (heartbeatTimer) clearInterval(heartbeatTimer);
+    state('', 'Bridge paused');
+    detail.textContent = 'Click Enable Puter AI to reconnect.';
+    enableBtn.disabled = false;
+    enableBtn.textContent = 'Enable Puter AI';
+    testBtn.disabled = true;
+    pauseBtn.disabled = true;
+    log('Bridge paused by user.');
+  }
+  enableBtn.addEventListener('click', enable);
+  testBtn.addEventListener('click', testModel);
+  pauseBtn.addEventListener('click', pause);
+  if (!window.puter) {
+    state('bad', 'Puter.js not loaded');
+    detail.textContent = 'Cannot load https://js.puter.com/v2/. Verify internet access and reload this page.';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+SMART VOICE APPOINTMENT — PHONE NUMBER + MISSING DATA FIX
+
+Mobile number accepted examples (10-digit examples):
+  9876543210
+  98765 43210
+  nine eight seven six five four three two one zero
+  ninety eight seventy six fifty four thirty two ten
+
+The caller validates that exactly 10 Indian mobile digits remain. A leading +91 country code or a single leading trunk zero is normalized. The database column is TEXT so leading zeroes are preserved. CMD conversation logging never prints the full phone number; it logs only how many digits were detected and the last four digits for the saved request.
+
+Before final confirmation and again immediately before saving, the backend verifies required fields. If any required data is missing, it asks that field again and does not save. A confirmed request is saved only when the user answers yes after the full read-back.
+
+Test: run `python TEST_LOCAL_FLOW.py` from the project folder. The mock tests cover numeric whole number, grouped numbers, digit-word numbers, country prefix normalization, normal save-after-confirmation, and missing-phone safeguard.

@@ -1,0 +1,11 @@
+SMART VOICE APPOINTMENT — FAST FIXED QUESTION AUDIO + PUTER Q&A
+
+Routine OPD booking questions use a fixed set of generic English prompts. At backend startup, the server prepares their 24 kHz mono PCM audio files in the background and stores them under runtime/tts_cache/. Future turns reuse the saved file without calling Text-to-Speech again. If a fixed prompt's audio file is missing or invalid, the backend calls Edge TTS (gTTS fallback), saves the PCM file, and uses it immediately.
+
+Routine fixed booking transitions do not wait for Puter/Gemini to rewrite the same question on every turn. This removes the model-generation delay from the normal questionnaire. The fixed prompts cover health concern, symptom duration, previous visit, patient name, mobile number, doctor preference, doctor name, appointment date, and appointment time (plus time flexibility where used).
+
+The fixed audio cache supplies the startup greeting and routine booking questions. Puter Gemini remains available for genuine patient side-questions, mismatched/invalid-answer explanations, and dynamic confirmation. Patient-specific replies and confirmation read-backs are synthesized on demand and are not stored in the disk audio cache. The cache therefore contains only generic fixed question audio, not names, symptoms, phone numbers, or other patient details.
+
+Python still owns conversation state, answer extraction, validation, schedule checks, slot reservation, and database writes. Puter cannot edit booking data or submit a request. A clear final Yes is still required before saving.
+
+Cache readiness can be checked at GET /tts/cache/status or in GET /health. Cache files are regenerated automatically if deleted. Restart START_BACKEND.bat after updating the project. No ESP32 firmware re-upload is needed for this backend-only change.

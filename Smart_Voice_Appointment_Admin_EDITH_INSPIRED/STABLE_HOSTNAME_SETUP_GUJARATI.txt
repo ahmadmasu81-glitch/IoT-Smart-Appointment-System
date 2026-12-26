@@ -1,0 +1,26 @@
+SMART VOICE APPOINTMENT — STABLE HOSTNAME SETUP
+===============================================
+
+હવે Project માટે આ સ્થાયી Local Wi-Fi address ગોઠવ્યું છે:
+
+    http://smartvoice.local:8000/admin
+
+આ URL router દ્વારા PCનો IPv4 બદલાય તો પણ બદલાતો નથી. Backend startup સમયે અને ત્યાર પછી દર 15 સેકન્ડે PCનું IPv4 તપાસે છે; DHCPથી IP બદલાય તો smartvoice.local આપમેળે નવી address પર ફરી publish થાય છે.
+
+1) ZIP Extract કરો.
+2) Windows પર START_BACKEND.bat ચલાવો. તે requirements.txtમાંથી python-zeroconf સહિત packages install કરશે.
+3) Backend ચાલુ થયા પછી PCમાં આ ખોલો:
+       http://127.0.0.1:8000/admin
+4) Androidમાં PC જેવા જ Wi-Fi પર જોડાઈને આ ખોલો:
+       http://smartvoice.local:8000/admin
+5) Backendના /health માં mdns_ready=true દેખાવું જોઈએ.
+6) Windows Firewall mDNS/HTTP રોકે તો ALLOW_FIREWALL_SMARTVOICE.bat પર right-click કરીને Run as administrator કરો. આ rules Private network માટે જ છે.
+7) ESP32 માટે firmware/SmartVoiceAppointment/SmartVoiceAppointment.ino Arduino IDEમાં ખોલો. Wi-Fi SSID/password સાચાં છે તેની ખાતરી કરો. ESP32 by Espressif Systems Core 2.0.17 અને ESP32 Dev Module પસંદ કરીને Verify પછી Upload કરો. આ hostname વાપરતી firmware એક વખત upload કરવી જરૂરી છે. ત્યાર પછી PCનું IPv4 બદલાય તો `.ino`માં IP બદલવાની, compile કરવાની કે ફરી upload કરવાની જરૂર નથી. Firmware દરેક request વખતે `MDNS.queryHost("smartvoice")`થી હાલનું IP મેળવે છે.
+
+મહત્વની બાબતો:
+- PC, Android અને ESP32 એક જ સામાન્ય Wi-Fi/LAN પર હોવા જોઈએ.
+- Guest Wi-Fi, AP/client isolation, VPN અથવા mobile-data routing mDNS રોકી શકે છે. પહેલો test કરતી વખતે Android પર VPN/mobile data બંધ રાખો અને Wi-Fi ચાલુ રાખો.
+- Android hotspot પર mDNS multicast block થતું હોય તો .local hostname કામ ન કરી શકે. એ સ્થિતિમાં `backend/.env`માં MDNS_ADVERTISE_IP=PCનું Wi-Fi IPv4 મૂકી adapter પસંદ કરો; hotspot/router client-to-client multicast block કરતું હોય તો stable hostname માટે router DNS/DHCP reservation અથવા secured VPN/tunnelનો વિકલ્પ જોઈએ.
+- PCમાં Wi-Fi adapter બદલાય અથવા નવી Wi-Fi સાથે જોડાય તો backend restart કરો. સામાન્ય DHCP IPv4 ફેરફાર backend monitor આપમેળે પકડી લે છે.
+- `backend/.env`માં ADMIN_PASSWORD બદલો. Default password સાથે patient dashboard ખુલ્લું ન રાખો.
+- આ Local network URL છે; public internetથી access માટે નથી. Port forwarding ન કરો.

@@ -1,0 +1,16 @@
+RELATIVE DATE VOICE SUPPORT
+
+The appointment date question accepts natural English answers such as:
+- today: uses the current date in Asia/Kolkata, then checks clinic hours and future time slots.
+- tomorrow: uses tomorrow's local date.
+- day after tomorrow: uses the date two days from today.
+- weekday names: Friday, next Monday, this Tuesday, or I would like next Monday please.
+- Existing formats remain supported: a day number in the current month (25), DD/MM/YYYY, YYYY-MM-DD, or month-name dates.
+
+Past-date safety: yesterday and day before yesterday are recognized as dates in the past. Because an appointment cannot be booked in the past, the system asks the patient for a future date instead of saving the past date. If today is closed in the schedule or the requested time has passed, existing clinic/slot checks ask for another valid choice.
+
+Relative dates use the Asia/Kolkata local calendar. The existing clinic_schedule.json is still a demo schedule unless you replace it with the real clinic's approved working hours.
+
+This change is in backend/main.py only. No ESP32 .ino re-upload is required; stop and restart START_BACKEND.bat so Python loads the updated parser.
+
+Tests: python TEST_LOCAL_FLOW.py

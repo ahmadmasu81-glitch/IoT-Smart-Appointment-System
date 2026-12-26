@@ -1,0 +1,28 @@
+ENGLISH-ONLY NATURAL RECEPTIONIST QUESTION FLOW
+
+All audio is English-only (Google Web Speech recognizer language en-IN, gTTS language en). Each press-and-hold recording is one answer; release the button to submit it. The backend asks one question per turn and does not intentionally repeat fields already collected.
+
+Conversation:
+1. Greeting and ask about the patient's health problem.
+2. Ask how long the problem has been going on.
+3. Ask a yes/no question: has the patient visited this hospital before?
+4. Ask the patient's full name.
+5. Ask for all ten mobile digits, one at a time. Spoken English words are converted to numeric digits and the full phone is saved to SQLite after confirmation. CMD logs show only the number of detected digits / last four digits.
+6. Ask a yes/no question about requesting a particular doctor. If yes, ask for the doctor's name. If no, store “No preference”.
+7. Ask for the appointment date. A day number such as “twenty-five” means that day in the current month and year (Asia/Kolkata). Past dates are rejected.
+8. Ask for the preferred time.
+9. Ask a yes/no question about flexibility if the preferred time is unavailable.
+10. Read the details back and ask whether to submit. Only yes saves the appointment request. No cancels and starts again.
+
+Fields saved: reason/problem, symptom duration, prior visit yes/no, patient name, full mobile number as TEXT, preferred doctor, appointment date, appointment time, flexibility, requested datetime, booking reference and status.
+
+The project is not connected to a live hospital timetable. Approved requests are saved with status PENDING_ASSIGNMENT; this is not confirmation that a doctor/slot is actually available.
+
+Speech service caveat: SpeechRecognition.recognize_google and gTTS use public/unofficial Google web endpoints, not official Google Cloud APIs. They require internet and may be rate-limited/changed upstream.
+
+
+MOBILE NUMBER AND MISSING-FIELD SAFEGUARDS
+- The mobile-number question accepts a complete number in one utterance, groups (e.g. 98765 43210), individual digit words (nine eight seven...), or common paired words (ninety eight seventy six...).
+- The backend saves the phone as a text string, not an integer, to preserve leading zeroes. It only accepts 10 digits after normalizing a leading +91 or a leading trunk 0.
+- A missing required detail at confirmation does not save the request. The backend changes the session step back to the missing field and asks that question.
+- Required before save: problem, symptom duration, first-visit Yes/No, patient name, valid 10-digit mobile, appointment date, appointment time, and time flexibility Yes/No. Doctor preference defaults to “No preference” unless the patient requests a specific doctor.

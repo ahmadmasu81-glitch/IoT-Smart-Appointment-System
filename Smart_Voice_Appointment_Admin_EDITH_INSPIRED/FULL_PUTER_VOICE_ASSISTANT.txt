@@ -1,0 +1,18 @@
+FULL PUTER VOICE ASSISTANT — QUICK NOTES
+
+- Start the project with START_BACKEND.bat.
+- Keep the Puter Gemini Bridge page open and click Enable Puter AI.
+- The assistant asks one natural English question at a time.
+- Python validates and stores the required booking field before the conversation advances.
+- Routine booking questions use pre-generated fixed speech files; Puter Gemini answers unrelated patient questions and handles dynamic replies.
+- If the patient asks a side-question, the assistant answers it and then resumes the same pending booking question.
+- Patient details and booking state are maintained by Python; Puter cannot submit or confirm an appointment.
+- Normal flow asks 9 unique booking questions; selecting a specific doctor adds the conditional doctor-name question for a maximum of 10.
+- Retries, AM/PM clarification, and side-questions do not count as new booking fields.
+- No Gemini API key is needed. Puter.js uses browser authorization/usage and requires the bridge tab to remain open.
+- The included clinic schedule is DEMO data. Replace it with the approved real clinic schedule before relying on availability checks.
+- Local tests mock Puter responses. Run TEST_GEMINI_RESPONSE from the browser bridge to check live availability.
+
+CURRENT BEHAVIOUR UPDATE (NATURAL PUTER AI)
+------------------------------------------
+The pre-generated fixed audio cache supplies the greeting; Puter Gemini answers patient side-questions. Routine booking questions play from pre-generated fixed speech files, so normal field transitions do not wait for Gemini or a new TTS request. Missing fixed audio files are generated and saved automatically. Personalized confirmation and dynamic explanations still use on-demand TTS. Python validates data, checks appointment availability, and controls saving after explicit consent.

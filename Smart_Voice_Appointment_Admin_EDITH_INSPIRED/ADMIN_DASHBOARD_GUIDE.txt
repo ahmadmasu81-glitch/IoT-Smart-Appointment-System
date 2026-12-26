@@ -1,0 +1,40 @@
+SMART VOICE APPOINTMENT — ADMIN WEB DASHBOARD
+
+WHAT IT DOES
+- Shows the same appointment records saved by the ESP32 voice backend in SQLite.
+- Dashboard summary: total, pending assignment, confirmed and today's requests.
+- Search by patient, phone, booking reference, reason, department or doctor.
+- Filter by booking status and appointment date range.
+- Open one appointment and edit patient/visit details.
+- Assign doctor and room number; confirm, reject, cancel, or mark a confirmed appointment completed.
+- Reschedule a request; the backend rechecks clinic schedule and collisions atomically.
+- Export the filtered appointment list to CSV.
+- Inspect configured availability for a date.
+- Device page: view server hostname, LAN IPv4, mDNS hostname, connected-client IP, operating system, Python runtime, and browser/device details.
+- Conversation Flow page: view live AI/patient events in chronological order with simple serial references (1, 2, 3 ... N); mobile numbers are masked.
+
+RUN IT
+1. Run START_BACKEND.bat from the project root.
+2. Open http://127.0.0.1:8000/admin on the laptop.
+3. Default local login: admin / ChangeMe123!
+4. Change ADMIN_PASSWORD in backend/.env before allowing other devices on your LAN to connect.
+5. If you want to open it from another device on the same network, use http://<laptop-LAN-IP>:8000/admin. Do not expose this HTTP/basic-auth service to the public internet.
+
+STATUS RULES
+- CONFIRMED requires an assigned doctor and non-empty room number.
+- A request can be rejected or cancelled; its slot reservation is released.
+- Only CONFIRMED requests can be marked COMPLETED.
+- Rescheduling / reactivating / confirming re-checks the configured schedule and prevents an occupied slot from being taken by a second request.
+- This application uses a locally configured schedule. It does not connect to a real hospital roster. Use the schedule configuration only after replacing its DEMO hours with clinic-approved hours.
+- The admin dashboard is protected with HTTP Basic authentication. Use only on a trusted local network unless HTTPS and stronger production authentication are added.
+
+SECURITY AND DATA
+- Appointment data includes personal information and mobile numbers. Keep the database and exported CSV files private.
+- The login password comes from backend/.env (or the documented development default if not configured).
+- Never commit backend/.env or database/appointments.db to a public repository.
+
+AUTO-OPEN AND AUTOMATIC APPOINTMENT UPDATES
+- START_BACKEND.bat automatically starts OPEN_ADMIN_DASHBOARD.bat in a small helper window. The helper waits for the backend health endpoint before opening /admin in the default browser.
+- Sign in when prompted. Default development credentials are admin / ChangeMe123! unless changed in backend/.env. Change the default before letting other devices access patient records.
+- The admin page refreshes statistics and recent appointment requests every 5 seconds; the full appointment list also refreshes when that view is open.
+- Backend voice booking and webpage need to use the same DB_PATH value in backend/.env.

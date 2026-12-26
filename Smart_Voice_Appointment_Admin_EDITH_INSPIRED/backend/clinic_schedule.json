@@ -1,0 +1,17 @@
+{
+  "mode": "DEMO",
+  "timezone": "Asia/Kolkata",
+  "slot_interval_minutes": 30,
+  "opening_hours": {
+    "Monday": {"open": "09:00", "close": "17:00"},
+    "Tuesday": {"open": "09:00", "close": "17:00"},
+    "Wednesday": {"open": "09:00", "close": "17:00"},
+    "Thursday": {"open": "09:00", "close": "17:00"},
+    "Friday": {"open": "09:00", "close": "17:00"},
+    "Saturday": {"open": "09:00", "close": "13:00"},
+    "Sunday": null
+  },
+  "blocked_dates": [],
+  "special_hours": {},
+  "notes": "DEMO SCHEDULE ONLY. Replace these hours, blocked dates, and special hours with the real clinic schedule before using for patient bookings. The backend is not connected to a hospital's live scheduling system. A saved request remains PENDING_ASSIGNMENT until the hospital confirms it. Each configured time slot accepts one request across the clinic by default."
+}

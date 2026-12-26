@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Voice Appointment | Admin</title>
+<style>
+:root{--navy:#14233f;--navy2:#20395f;--blue:#3e73f1;--blue-light:#edf3ff;--ink:#182235;--muted:#66748a;--line:#e2e8f0;--bg:#f5f7fb;--white:#fff;--green:#16845b;--green-bg:#e8f7ef;--amber:#9b6400;--amber-bg:#fff3d8;--red:#b8323d;--red-bg:#fff0f1;--purple:#6d4acb;--shadow:0 12px 35px rgba(22,37,65,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.layout{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:linear-gradient(165deg,var(--navy),#0e1a30);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 10px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#6598ff,#3970ef);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 20px #2857be55}.brand strong{font-size:14px;display:block;letter-spacing:.2px}.brand span{font-size:11px;color:#aab9d2}.nav-caption{margin:8px 12px 9px;color:#8495b2;text-transform:uppercase;letter-spacing:1.25px;font-size:10px;font-weight:800}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#c4d0e3;padding:12px 13px;border-radius:10px;text-align:left;display:flex;align-items:center;gap:12px;font-weight:600}.nav button .ico{width:22px;font-size:17px;text-align:center}.nav button:hover,.nav button.active{background:#ffffff16;color:#fff}.nav button.active{box-shadow:inset 3px 0 #6a95ff}.side-bottom{margin-top:auto;border-top:1px solid #ffffff1c;padding:17px 10px 0;color:#aab9d2;font-size:11px}.server-dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:#44d49a;margin-right:7px}.main{min-width:0;padding:26px 30px 36px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.eyebrow{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1.2px}.topbar h1{margin:4px 0 0;font-size:26px;letter-spacing:-.7px}.top-actions{display:flex;align-items:center;gap:10px}.schedule-pill{border:1px solid #efdca7;background:#fff8e6;color:#855b00;padding:8px 11px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}.user-chip{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:12px}.avatar{width:30px;height:30px;border-radius:9px;background:#eaf0ff;color:#315dc5;display:grid;place-items:center;font-weight:900}.user-chip span{font-size:12px;font-weight:750}.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 18px}.section-head h2{margin:0;font-size:18px;letter-spacing:-.25px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.btn{border:1px solid var(--line);background:#fff;color:#24334b;border-radius:9px;padding:9px 13px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{background:#f8faff;border-color:#c5d3ea}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#2f62df}.btn.danger{color:var(--red);border-color:#ffd1d5;background:#fff7f8}.btn.success{color:#08784e;border-color:#bfe7d1;background:#f3fff8}.btn.small{padding:6px 9px;font-size:12px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:24px}.kpi{background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px #20304705;border-radius:15px;padding:18px 18px 16px;min-width:0}.kpi-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-weight:650;font-size:12px}.kpi-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:#edf3ff;color:#3e73f1}.kpi strong{font-size:29px;display:block;letter-spacing:-.8px;margin-top:13px}.kpi small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 8px #20304705;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;border-bottom:1px solid var(--line);gap:12px}.panel-head h3{margin:0;font-size:14px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.link-btn{border:0;background:transparent;color:var(--blue);font-weight:800;font-size:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{padding:12px 17px;text-align:left;background:#fafbfe;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#78869c;font-weight:850}td{padding:14px 17px;border-bottom:1px solid #edf0f5;font-size:12px;vertical-align:middle}tbody tr:hover{background:#f9fbff}tbody tr:last-child td{border-bottom:0}.patient-cell{display:flex;align-items:center;gap:10px}.patient-avatar{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#edf3ff;color:#3d65c7;font-size:12px;font-weight:900;flex-shrink:0}.patient-name{font-weight:800;color:#202c40}.subtext{font-size:11px;color:var(--muted);margin-top:3px}.status{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:850;letter-spacing:.2px}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.status.pending{background:var(--amber-bg);color:var(--amber)}.status.confirmed{background:var(--green-bg);color:var(--green)}.status.rejected,.status.cancelled{background:var(--red-bg);color:var(--red)}.status.completed{background:#eee9ff;color:var(--purple)}.status.unknown{background:#eff2f6;color:#647084}.reason{max-width:190px;overflow:hidden;text-overflow:ellipsis}.filters{padding:15px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.field{display:grid;gap:5px;min-width:0}.field label{font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.55px;color:#65738a}.input,select,textarea{border:1px solid #dce3ed;border-radius:9px;padding:9px 10px;background:#fff;color:#24334b;outline:none;min-width:0}.input:focus,select:focus,textarea:focus{border-color:#779af5;box-shadow:0 0 0 3px #4778f21a}.filters .search{flex:1;min-width:210px}.filters .search input{width:100%}.filters .date{width:145px}.filters select{min-width:150px}.table-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.pager{display:flex;gap:7px}.notice{padding:12px 14px;border:1px solid #dce7ff;background:#f2f6ff;border-radius:10px;color:#39578e;font-size:12px;margin-bottom:15px}.notice.warn{border-color:#efdca7;background:#fff9e9;color:#805d12}.empty{padding:42px 15px;text-align:center;color:var(--muted)}.empty strong{display:block;color:#344156;font-size:14px;margin:8px 0 4px}.empty .empty-icon{font-size:24px}.calendar-controls{display:flex;gap:10px;align-items:flex-end;margin-bottom:16px}.calendar-controls .field{width:230px}.availability-summary{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.mini-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:12px}.mini-stat strong{font-size:15px;margin-right:5px}.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;padding:18px}.slot{border:1px solid #dbe5f2;background:#f9fbff;padding:12px 10px;border-radius:10px;text-align:center;font-weight:800;color:#2d4774}.slot:hover{border-color:#7195eb;background:#eef4ff}.slot small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:4px}.modal-backdrop{display:none;position:fixed;inset:0;background:#0d1a2e88;z-index:20;align-items:flex-start;justify-content:flex-end;padding:0}.modal-backdrop.open{display:flex}.drawer{height:100%;width:min(680px,100%);overflow:auto;background:#fff;box-shadow:-20px 0 60px #07102133;animation:slidein .18s ease}.@keyframes slidein{from{transform:translateX(30px);opacity:.4}to{transform:translateX(0);opacity:1}}.drawer-head{padding:21px 24px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:sticky;top:0;background:#fff;z-index:2}.drawer-head h2{font-size:19px;margin:0}.drawer-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:9px;width:34px;height:34px;font-size:20px;color:#55637a}.drawer-body{padding:20px 24px}.detail-banner{display:flex;align-items:center;gap:12px;padding:14px;background:#f5f8fe;border:1px solid #e3ebf8;border-radius:12px;margin-bottom:18px}.detail-banner .patient-avatar{width:44px;height:44px;font-size:16px}.detail-banner strong{display:block;font-size:14px}.detail-banner span{font-size:11px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:1/-1}.field textarea{min-height:78px;resize:vertical}.drawer-actions{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:15px 24px;display:flex;gap:8px;flex-wrap:wrap}.toast{position:fixed;right:24px;bottom:24px;z-index:40;background:#14233f;color:#fff;padding:13px 17px;border-radius:11px;box-shadow:var(--shadow);max-width:400px;display:none;font-size:12px}.toast.show{display:block;animation:fadein .2s ease}@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.loading{color:var(--muted);font-size:12px;padding:25px;text-align:center}.muted{color:var(--muted)}.live-status{display:inline-flex;align-items:center;gap:5px;margin-left:7px;color:var(--green);font-size:11px;font-weight:700}.live-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.live-status.offline{color:var(--red)}.live-status.offline:before{background:currentColor}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.info-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0;box-shadow:0 2px 8px #20304705}.info-label{font-size:10px;color:var(--muted);font-weight:850;text-transform:uppercase;letter-spacing:.75px}.info-value{font-size:17px;font-weight:850;letter-spacing:-.25px;margin-top:9px;overflow-wrap:anywhere}.info-value.mono,.device-detail-row code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.info-sub{font-size:11px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.device-details{padding-bottom:7px}.device-detail-row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:14px;padding:13px 18px;border-bottom:1px solid #edf0f5;font-size:12px}.device-detail-row:last-child{border-bottom:0}.device-detail-row span{color:var(--muted);font-weight:750}.device-detail-row code{white-space:normal;overflow-wrap:anywhere;color:#344156}.flow-table{min-width:820px}.flow-table td{vertical-align:top;white-space:normal}.ref-number{display:inline-flex;min-width:30px;height:28px;align-items:center;justify-content:center;border-radius:8px;background:#edf3ff;color:#315dc5;font-weight:900;font-variant-numeric:tabular-nums}.flow-event{display:inline-flex;padding:5px 8px;border-radius:7px;background:#f0f3f8;color:#44536a;font-size:10px;font-weight:850;letter-spacing:.25px;max-width:190px;white-space:normal;overflow-wrap:anywhere}.flow-message{max-width:720px;min-width:280px;line-height:1.55;overflow-wrap:anywhere;color:#25334a}.flow-message .line{display:block}.flow-note{font-size:11px;color:var(--muted);margin:12px 2px}.flow-time{white-space:nowrap;color:#58677e;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.layout{grid-template-columns:210px 1fr}.main{padding:22px 20px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{padding:12px;gap:12px}.brand{padding:2px 8px}.nav-caption,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.main{padding:18px 12px}.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:22px}.top-actions{width:100%;justify-content:space-between}.kpis{gap:9px}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.info-card{padding:13px}.info-value{font-size:14px}.device-detail-row{grid-template-columns:1fr;gap:5px}.kpi{padding:13px}.kpi strong{font-size:25px}.section-head{align-items:flex-start}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.drawer-body,.drawer-head{padding:17px}.drawer-actions{padding:13px 17px}.calendar-controls{align-items:stretch;flex-direction:column}.calendar-controls .field{width:100%}.schedule-pill{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✚</div><div><strong>Smart Appointment</strong><span>Reception Admin Portal</span></div></div>
+    <div><div class="nav-caption">Workspace</div><nav class="nav">
+      <button class="active" data-view="overview"><span class="ico">▦</span>Overview</button>
+      <button data-view="appointments"><span class="ico">▤</span>Appointments</button>
+      <button data-view="availability"><span class="ico">▦</span>Slot availability</button>
+      <button data-view="device"><span class="ico">▣</span>Device</button>
+      <button data-view="conversation"><span class="ico">☷</span>Conversation Flow</button>
+    </nav></div>
+    <div class="side-bottom"><div><i class="server-dot"></i>Admin session protected</div><div style="margin-top:7px">Smart Voice Appointment · Local backend</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow" id="crumb">Workspace / Overview</div><h1 id="pageTitle">Appointment overview</h1></div>
+      <div class="top-actions"><div class="schedule-pill" id="schedulePill">Loading schedule…</div><div class="user-chip"><div class="avatar">A</div><span>Administrator</span></div></div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="section-head"><div><h2>Today's snapshot</h2><p>A live view of appointment requests stored by the voice booking backend. <span id="liveStatus" class="live-status">Auto-refresh every 5 seconds</span></p></div><button class="btn" onclick="refreshAll()">↻ Refresh data</button></div>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-top">Total appointments <span class="kpi-icon">▤</span></div><strong id="statTotal">—</strong><small>All stored requests</small></div>
+        <div class="kpi"><div class="kpi-top">Pending assignment <span class="kpi-icon" style="background:#fff3d8;color:#9b6400">◷</span></div><strong id="statPending">—</strong><small>Need review and doctor assignment</small></div>
+        <div class="kpi"><div class="kpi-top">Confirmed <span class="kpi-icon" style="background:#e8f7ef;color:#16845b">✓</span></div><strong id="statConfirmed">—</strong><small>Doctor and room assigned</small></div>
+        <div class="kpi"><div class="kpi-top">Today's visits <span class="kpi-icon" style="background:#eee9ff;color:#6d4acb">◷</span></div><strong id="statToday">—</strong><small>Requests scheduled for today</small></div>
+      </div>
+      <div class="notice warn" id="demoNotice" style="display:none">The configured clinic hours are marked as DEMO. Update <code>backend/clinic_schedule.json</code> with the clinic's approved timetable before relying on slot availability.</div>
+      <div class="panel"><div class="panel-head"><div><h3>Recently updated appointments</h3><p>Latest requests from the same SQLite database used by the voice backend.</p></div><button class="link-btn" onclick="navigate('appointments')">View all appointments →</button></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Requested slot</th><th>Concern</th><th>Status</th><th>Reference</th></tr></thead><tbody id="recentBody"><tr><td colspan="5" class="loading">Loading appointments…</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="view-appointments">
+      <div class="section-head"><div><h2>Appointment management</h2><p>Search patient records, manage status, assign doctor and room, or reschedule a request.</p></div><button class="btn primary" onclick="exportCsv()">⇩ Export CSV</button></div>
+      <div class="panel">
+        <div class="filters">
+          <div class="field search"><label for="filterSearch">Search</label><input class="input" id="filterSearch" placeholder="Patient, phone, reference, doctor, concern…" onkeydown="if(event.key==='Enter'){state.page=1;loadAppointments()}" /></div>
+          <div class="field"><label for="filterStatus">Status</label><select id="filterStatus"><option value="">All statuses</option><option value="PENDING_ASSIGNMENT">Pending assignment</option><option value="CONFIRMED">Confirmed</option><option value="REJECTED">Rejected</option><option value="CANCELLED">Cancelled</option><option value="COMPLETED">Completed</option></select></div>
+          <div class="field date"><label for="filterFrom">From date</label><input class="input" type="date" id="filterFrom"></div>
+          <div class="field date"><label for="filterTo">To date</label><input class="input" type="date" id="filterTo"></div>
+          <button class="btn primary" onclick="state.page=1;loadAppointments()">Apply</button><button class="btn" onclick="clearFilters()">Clear</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Patient</th><th>Concern</th><th>Requested date & time</th><th>Doctor / room</th><th>Status</th><th>Reference</th><th></th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="7" class="loading">Loading appointments…</td></tr></tbody></table></div>
+        <div class="table-footer"><span id="resultCount">Loading…</span><div class="pager"><button class="btn small" id="prevPage" onclick="changePage(-1)">← Previous</button><button class="btn small" id="nextPage" onclick="changePage(1)">Next →</button></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-availability">
+      <div class="section-head"><div><h2>Slot availability</h2><p>Available times based on <code>backend/clinic_schedule.json</code> and saved reservations.</p></div></div>
+      <div class="notice warn">This page shows the locally configured schedule, not a live hospital or doctor's external timetable. Verify the clinic schedule before confirming patient visits.</div>
+      <div class="panel" style="padding:18px">
+        <div class="calendar-controls"><div class="field"><label for="availabilityDate">Choose appointment date</label><input class="input" type="date" id="availabilityDate"></div><button class="btn primary" onclick="loadAvailability()">Check availability</button></div>
+        <div id="availabilitySummary" class="availability-summary"></div><div id="availabilityNote" class="muted" style="font-size:12px"></div>
+      </div>
+      <div class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>Available time slots</h3><p>Reserved appointment times are excluded.</p></div></div><div id="slotsGrid" class="slots"><div class="loading">Choose a date to view available slots.</div></div></div>
+    </section>
+
+    <section class="view" id="view-device">
+      <div class="section-head">
+        <div><h2>Device information</h2><p>Live information about the computer running the backend and the device currently viewing this dashboard.</p></div>
+        <button class="btn" onclick="loadDeviceInfo().catch(e=>toast(e.message))">↻ Refresh device</button>
+      </div>
+      <div class="notice">IP addresses shown here are local network addresses reported by this server. No public-IP lookup is performed.</div>
+      <div class="info-grid">
+        <article class="info-card"><div class="info-label">Server computer</div><div class="info-value" id="devHostname">Loading…</div><div class="info-sub" id="devMachine">Backend host</div></article>
+        <article class="info-card"><div class="info-label">Server LAN IPv4</div><div class="info-value mono" id="devIp">Loading…</div><div class="info-sub">Current Wi-Fi / LAN address</div></article>
+        <article class="info-card"><div class="info-label">Stable network name</div><div class="info-value mono" id="devMdns">Loading…</div><div class="info-sub">mDNS hostname, when enabled</div></article>
+        <article class="info-card"><div class="info-label">Connected device IP</div><div class="info-value mono" id="devClientIp">Loading…</div><div class="info-sub">Address seen by the backend</div></article>
+        <article class="info-card"><div class="info-label">Server operating system</div><div class="info-value" id="devOs">Loading…</div><div class="info-sub" id="devMachineType">Hardware architecture</div></article>
+        <article class="info-card"><div class="info-label">Processor</div><div class="info-value" id="devCpu">Loading…</div><div class="info-sub" id="devCores">CPU cores</div></article>
+        <article class="info-card"><div class="info-label">Memory (RAM)</div><div class="info-value" id="devRam">Loading…</div><div class="info-sub" id="devRamFree">Available memory</div></article>
+        <article class="info-card"><div class="info-label">Project disk storage</div><div class="info-value" id="devDisk">Loading…</div><div class="info-sub" id="devDiskFree">Free storage</div></article>
+        <article class="info-card"><div class="info-label">Backend runtime</div><div class="info-value" id="devPython">Loading…</div><div class="info-sub" id="devProcess">Python process</div></article>
+        <article class="info-card"><div class="info-label">Browser on this device</div><div class="info-value" id="devBrowser">Detecting…</div><div class="info-sub" id="devPlatform">Client platform</div></article>
+        <article class="info-card"><div class="info-label">Device timezone & language</div><div class="info-value" id="devLocale">Detecting…</div><div class="info-sub" id="devTimezone">Timezone</div></article>
+        <article class="info-card"><div class="info-label">Screen & connection</div><div class="info-value" id="devScreen">Detecting…</div><div class="info-sub" id="devOnline">Connection status</div></article>
+      </div>
+      <div class="panel device-details" style="margin-top:16px">
+        <div class="panel-head"><div><h3>Connection details</h3><p id="deviceUpdated">Waiting for device data…</p></div></div>
+        <div class="device-detail-row"><span>Dashboard URL</span><code id="devUrl">—</code></div>
+        <div class="device-detail-row"><span>Browser user agent</span><code id="devUserAgent">—</code></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-conversation">
+      <div class="section-head">
+        <div><h2>Conversation flow</h2><p>Chronological AI and patient events from the backend conversation log.</p></div>
+        <button class="btn" onclick="loadConversationFlow().catch(e=>toast(e.message))">↻ Refresh flow</button>
+      </div>
+      <div class="panel">
+        <div class="filters">
+          <div class="field search"><label for="flowSearch">Search conversation</label><input class="input" id="flowSearch" placeholder="Search event or message…" onkeydown="if(event.key==='Enter')loadConversationFlow().catch(e=>toast(e.message))"></div>
+          <button class="btn primary" onclick="loadConversationFlow().catch(e=>toast(e.message))">Search</button>
+          <button class="btn" onclick="$('flowSearch').value='';loadConversationFlow().catch(e=>toast(e.message))">Clear</button>
+        </div>
+        <div class="table-footer" style="border-top:0"><span id="flowCount">Loading conversation events…</span><span id="flowUpdated" class="muted"></span></div>
+        <div class="table-wrap"><table class="flow-table"><thead><tr><th>Reference No.</th><th>Date &amp; time</th><th>Event</th><th>Conversation details</th></tr></thead><tbody id="conversationBody"><tr><td colspan="4" class="loading">Loading conversation flow…</td></tr></tbody></table></div>
+      </div>
+      <p class="flow-note">Reference numbers are simple serial numbers: 1, 2, 3 … N. Patient phone numbers are masked in this view.</p>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="detailBackdrop" onclick="if(event.target===this)closeDetail()">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="drawer-head"><div><h2 id="detailTitle">Appointment details</h2><p id="detailSubtitle">Edit request and status</p></div><button class="icon-btn" aria-label="Close" onclick="closeDetail()">×</button></div>
+    <form id="detailForm" onsubmit="saveAppointment(event)">
+      <div class="drawer-body">
+        <div class="detail-banner"><div class="patient-avatar" id="detailAvatar">P</div><div><strong id="detailPatientBanner">Patient details</strong><span id="detailStatusBanner">Appointment request</span></div></div>
+        <input type="hidden" id="fBookingCode">
+        <div class="form-grid">
+          <div class="field"><label for="fPatientName">Patient full name</label><input class="input" id="fPatientName" required maxlength="100"></div>
+          <div class="field"><label for="fPhone">Mobile number</label><input class="input" id="fPhone" inputmode="tel" required maxlength="20"></div>
+          <div class="field full"><label for="fReason">Health concern</label><textarea id="fReason" required maxlength="500"></textarea></div>
+          <div class="field"><label for="fDuration">Symptom duration</label><input class="input" id="fDuration" maxlength="120"></div>
+          <div class="field"><label for="fFirstVisit">First visit?</label><select id="fFirstVisit"><option>Yes</option><option>No</option><option>UNKNOWN</option></select></div>
+          <div class="field"><label for="fDepartment">Department</label><input class="input" id="fDepartment" maxlength="100"></div>
+          <div class="field"><label for="fPreferredDoctor">Patient's doctor preference</label><input class="input" id="fPreferredDoctor" maxlength="100"></div>
+          <div class="field"><label for="fDate">Appointment date</label><input class="input" id="fDate" type="date" required></div>
+          <div class="field"><label for="fTime">Appointment time</label><input class="input" id="fTime" placeholder="10:00 AM" required maxlength="40"></div>
+          <div class="field"><label for="fDoctor">Assigned doctor</label><input class="input" id="fDoctor" placeholder="Dr. name / To be assigned" maxlength="100"></div>
+          <div class="field"><label for="fRoom">Room number</label><input class="input" id="fRoom" placeholder="e.g. OPD-03" maxlength="40"></div>
+          <div class="field"><label for="fFlexible">Flexible with other time?</label><select id="fFlexible"><option>Yes</option><option>No</option><option>UNKNOWN</option></select></div>
+          <div class="field"><label for="fStatus">Booking status</label><select id="fStatus"><option value="PENDING_ASSIGNMENT">Pending assignment</option><option value="CONFIRMED">Confirmed</option><option value="REJECTED">Rejected</option><option value="CANCELLED">Cancelled</option><option value="COMPLETED">Completed</option></select></div>
+          <div class="field full"><label for="fAdminNotes">Admin notes</label><textarea id="fAdminNotes" placeholder="Internal notes for reception staff (not spoken to patient)" maxlength="2000"></textarea></div>
+        </div>
+        <div class="muted" style="font-size:11px;margin-top:12px">Changes are saved to the appointment database. Confirming requires an assigned doctor and room; requested slots are revalidated before saving.</div>
+      </div>
+      <div class="drawer-actions"><button class="btn primary" type="submit">Save changes</button><button class="btn success" type="button" onclick="saveWithStatus('CONFIRMED')">Save &amp; confirm</button><button class="btn danger" type="button" onclick="saveWithStatus('REJECTED')">Reject request</button><button class="btn" type="button" onclick="saveWithStatus('CANCELLED')">Cancel request</button><button class="btn" type="button" onclick="saveWithStatus('COMPLETED')">Mark completed</button><button class="btn" type="button" onclick="closeDetail()">Close</button></div>
+    </form>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const state={page:1,pageSize:25,total:0,activeCode:null,toastTimer:null,flowLoading:false};
+const $=id=>document.getElementById(id);
+const safeText=value=>String(value??'');
+function esc(value){return safeText(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function initials(name){return safeText(name).trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'P';}
+function statusClass(status){const s=safeText(status).toUpperCase();if(s==='PENDING_ASSIGNMENT')return 'pending';if(s==='CONFIRMED')return 'confirmed';if(s==='REJECTED')return 'rejected';if(s==='CANCELLED')return 'cancelled';if(s==='COMPLETED')return 'completed';return 'unknown';}
+function prettyStatus(status){return safeText(status).replaceAll('_',' ').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}
+function statusBadge(status){return `<span class="status ${statusClass(status)}">${esc(prettyStatus(status))}</span>`;}
+function toast(message,good=false){const el=$('toast');el.textContent=message;el.style.background=good?'#116449':'#14233f';el.classList.add('show');clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove('show'),4500);}
+async function api(url,options={}){const opts={credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}};let res;try{res=await fetch(url,opts);}catch(e){throw new Error('Cannot connect to backend. Check that START_BACKEND.bat is running.');}let data;const type=res.headers.get('content-type')||'';try{data=type.includes('application/json')?await res.json():await res.text();}catch(e){data=null;}if(!res.ok){const detail=data&&typeof data==='object'?(data.detail||data.message):data;throw new Error(detail||`Request failed (${res.status})`);}return data;}
+function navigate(view){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));const names={overview:['Workspace / Overview','Appointment overview'],appointments:['Workspace / Appointments','Appointment management'],availability:['Workspace / Scheduling','Slot availability'],device:['Workspace / Device','Device information'],conversation:['Workspace / Conversation Flow','Conversation flow']};$('crumb').textContent=names[view][0];$('pageTitle').textContent=names[view][1];if(view==='appointments')loadAppointments().catch(e=>toast(e.message));if(view==='availability'){if(!$('availabilityDate').value)$('availabilityDate').value=new Date().toISOString().slice(0,10);loadAvailability().catch(e=>toast(e.message));}if(view==='device')loadDeviceInfo().catch(e=>toast(e.message));if(view==='conversation')loadConversationFlow().catch(e=>toast(e.message));}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
+function rowMarkup(a,compact=false){const code=esc(a.booking_code);const patient=`<div class="patient-cell"><div class="patient-avatar">${esc(initials(a.patient_name))}</div><div><div class="patient-name">${esc(a.patient_name)}</div><div class="subtext">${esc(a.phone)}</div></div></div>`;const slot=`<div>${esc(a.appointment_date)}</div><div class="subtext">${esc(a.appointment_time)}</div>`;const doctor=`<div>${esc(a.doctor||'To be assigned')}</div><div class="subtext">${esc(a.room_number||'Room not assigned')}</div>`;if(compact)return `<tr><td>${patient}</td><td>${slot}</td><td><div class="reason" title="${esc(a.reason)}">${esc(a.reason)}</div></td><td>${statusBadge(a.status)}</td><td><button class="link-btn" data-open="${code}">${code} ↗</button></td></tr>`;return `<tr><td>${patient}</td><td><div class="reason" title="${esc(a.reason)}">${esc(a.reason)}</div><div class="subtext">${esc(a.department||'General OPD')}</div></td><td>${slot}</td><td>${doctor}</td><td>${statusBadge(a.status)}</td><td><span style="font-weight:800">${code}</span></td><td><button class="btn small" data-open="${code}">Manage</button></td></tr>`;}
+function bindRows(id){$(id).querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>openDetail(btn.dataset.open).catch(e=>toast(e.message))));}
+async function loadStats(){const data=await api('/api/admin/stats');$('statTotal').textContent=data.total??0;$('statPending').textContent=data.pending??0;$('statConfirmed').textContent=data.confirmed??0;$('statToday').textContent=data.today??0;$('schedulePill').textContent=`${data.schedule_mode||'UNKNOWN'} SCHEDULE`;$('demoNotice').style.display=String(data.schedule_mode).toUpperCase()==='DEMO'?'block':'none';}
+async function loadRecent(){const data=await api('/api/admin/appointments?page=1&page_size=6');$('recentBody').innerHTML=data.items?.length?data.items.slice(0,6).map(a=>rowMarkup(a,true)).join(''):`<tr><td colspan="5"><div class="empty"><div class="empty-icon">▤</div><strong>No appointments yet</strong>New voice booking requests will appear here.</div></td></tr>`;bindRows('recentBody');}
+async function refreshAll(){try{await Promise.all([loadStats(),loadRecent()]);if($('view-appointments').classList.contains('active'))await loadAppointments();toast('Dashboard refreshed.',true);}catch(e){toast(e.message);}}
+function filterParams(){const p=new URLSearchParams({page:String(state.page),page_size:String(state.pageSize)});const q=$('filterSearch').value.trim(),status=$('filterStatus').value,from=$('filterFrom').value,to=$('filterTo').value;if(q)p.set('q',q);if(status)p.set('status',status);if(from)p.set('date_from',from);if(to)p.set('date_to',to);return p;}
+async function loadAppointments(silent=false){const body=$('appointmentsBody');if(!silent)body.innerHTML='<tr><td colspan="7" class="loading">Loading appointments…</td></tr>';const data=await api('/api/admin/appointments?'+filterParams().toString());state.total=data.total||0;body.innerHTML=data.items?.length?data.items.map(a=>rowMarkup(a,false)).join(''):`<tr><td colspan="7"><div class="empty"><div class="empty-icon">⌕</div><strong>No matching appointments</strong>Try changing your search or filters.</div></td></tr>`;bindRows('appointmentsBody');const start=state.total?((state.page-1)*state.pageSize+1):0;const end=Math.min(state.page*state.pageSize,state.total);$('resultCount').textContent=`Showing ${start}–${end} of ${state.total} appointments`;$('prevPage').disabled=state.page<=1;$('nextPage').disabled=end>=state.total;}
+function changePage(delta){const next=state.page+delta;if(next<1||((next-1)*state.pageSize)>=state.total)return;state.page=next;loadAppointments().catch(e=>toast(e.message));}
+function clearFilters(){$('filterSearch').value='';$('filterStatus').value='';$('filterFrom').value='';$('filterTo').value='';state.page=1;loadAppointments().catch(e=>toast(e.message));}
+async function exportCsv(){try{const params=filterParams();params.delete('page');params.delete('page_size');const res=await fetch('/api/admin/export.csv?'+params.toString(),{credentials:'same-origin'});if(!res.ok){const body=await res.json().catch(()=>({}));throw new Error(body.detail||`Export failed (${res.status})`);}const blob=await res.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='appointments_export.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('CSV export downloaded.',true);}catch(e){toast(e.message);}}
+async function openDetail(code){const a=await api('/api/admin/appointments/'+encodeURIComponent(code));state.activeCode=a.booking_code;$('fBookingCode').value=a.booking_code;$('detailTitle').textContent=`Manage ${a.booking_code}`;$('detailSubtitle').textContent=`Created ${safeText(a.created_at||'—')}`;$('detailAvatar').textContent=initials(a.patient_name);$('detailPatientBanner').textContent=a.patient_name||'Patient';$('detailStatusBanner').textContent=prettyStatus(a.status);const map={PatientName:'patient_name'};const fields={fPatientName:a.patient_name,fPhone:a.phone,fReason:a.reason,fDuration:a.symptom_duration,fFirstVisit:a.first_visit||'UNKNOWN',fDepartment:a.department,fPreferredDoctor:a.preferred_doctor,fDate:a.appointment_date,fTime:a.appointment_time,fDoctor:a.doctor,fRoom:a.room_number,fFlexible:a.time_flexible||'UNKNOWN',fStatus:a.status,fAdminNotes:a.admin_notes};for(const [id,val] of Object.entries(fields))$(id).value=val??'';$('detailBackdrop').classList.add('open');document.body.style.overflow='hidden';}
+function closeDetail(){$('detailBackdrop').classList.remove('open');document.body.style.overflow='';state.activeCode=null;}
+function readForm(statusOverride=null){return {patient_name:$('fPatientName').value.trim(),phone:$('fPhone').value.trim(),reason:$('fReason').value.trim(),symptom_duration:$('fDuration').value.trim(),first_visit:$('fFirstVisit').value,department:$('fDepartment').value.trim(),preferred_doctor:$('fPreferredDoctor').value.trim(),appointment_date:$('fDate').value,appointment_time:$('fTime').value.trim(),doctor:$('fDoctor').value.trim(),room_number:$('fRoom').value.trim(),time_flexible:$('fFlexible').value,status:statusOverride||$('fStatus').value,admin_notes:$('fAdminNotes').value.trim()};}
+async function saveAppointment(event){event?.preventDefault();await submitForm(null);}
+async function saveWithStatus(status){$('fStatus').value=status;await submitForm(status);}
+async function submitForm(statusOverride){if(!state.activeCode)return;const payload=readForm(statusOverride);try{const updated=await api('/api/admin/appointments/'+encodeURIComponent(state.activeCode),{method:'PATCH',body:JSON.stringify(payload)});toast(`Saved ${updated.booking_code} as ${prettyStatus(updated.status)}.`,true);closeDetail();await refreshAll();if($('view-appointments').classList.contains('active'))await loadAppointments();}catch(e){toast(e.message);}}
+function formatBytes(value){const n=Number(value);if(!Number.isFinite(n)||n<0)return 'Unavailable';if(n===0)return '0 B';const units=['B','KB','GB','TB'];const index=Math.min(Math.floor(Math.log(n)/Math.log(1024)),units.length-1);return `${(n/Math.pow(1024,index)).toFixed(index===0?0:1)} ${units[index]}`;}
+function describeBrowser(ua){ua=safeText(ua);if(/Edg\//.test(ua))return 'Microsoft Edge';if(/OPR\//.test(ua))return 'Opera';if(/Chrome\//.test(ua)&&!/Chromium/.test(ua))return 'Google Chrome';if(/Firefox\//.test(ua))return 'Mozilla Firefox';if(/Safari\//.test(ua)&&!/Chrome\//.test(ua))return 'Safari';return 'Unknown browser';}
+function describeClientOS(ua){ua=safeText(ua);if(/Windows NT 10/.test(ua))return 'Windows 10 / 11';if(/Android/.test(ua))return 'Android';if(/iPhone|iPad|iPod/.test(ua))return 'iOS / iPadOS';if(/Mac OS X/.test(ua))return 'macOS';if(/Linux/.test(ua))return 'Linux';return navigator.platform||'Unknown platform';}
+async function loadDeviceInfo(){
+  const data=await api('/api/admin/device-info');
+  $('devHostname').textContent=data.server_hostname||'Unknown';
+  $('devMachine').textContent=`${data.server_machine||'Computer'} · Port ${data.server_port||'—'}`;
+  $('devIp').textContent=data.server_ipv4||'Not detected';
+  $('devMdns').textContent=data.mdns_enabled?`${data.mdns_hostname}.local`:'Disabled';
+  $('devClientIp').textContent=data.client_ip||'Unknown';
+  $('devOs').textContent=data.server_os||'Unknown';
+  $('devMachineType').textContent=data.machine_architecture||'Architecture unavailable';
+  $('devCpu').textContent=data.cpu_model||'Not reported';
+  $('devCores').textContent=`${data.cpu_count??'—'} logical CPU cores`;
+  $('devRam').textContent=formatBytes(data.ram_total_bytes);
+  $('devRamFree').textContent=`${formatBytes(data.ram_available_bytes)} currently available`;
+  $('devDisk').textContent=formatBytes(data.disk_total_bytes);
+  $('devDiskFree').textContent=`${formatBytes(data.disk_free_bytes)} free on project drive`;
+  $('devPython').textContent=data.python_version||'Unknown';
+  $('devProcess').textContent=`Process ID ${data.process_id??'—'} · ${data.backend_status||'Online'}`;
+  const ua=navigator.userAgent||'';
+  $('devBrowser').textContent=describeBrowser(ua);
+  $('devPlatform').textContent=describeClientOS(ua);
+  const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Unknown timezone';
+  $('devLocale').textContent=navigator.language||'Unknown language';
+  $('devTimezone').textContent=timezone;
+  $('devScreen').textContent=`${window.screen?.width||'—'} × ${window.screen?.height||'—'} px`;
+  $('devOnline').textContent=navigator.onLine?'Browser online':'Browser offline';
+  $('devUrl').textContent=data.dashboard_url||location.href;
+  $('devUserAgent').textContent=ua||'Unavailable';
+  $('deviceUpdated').textContent=`Updated ${new Date().toLocaleString()} · Client details are read locally by this browser`;
+}
+function flowMessageMarkup(message){return esc(message).split(/\r?\n/).map(line=>`<span class="line">${line||'&nbsp;'}</span>`).join('');}
+async function loadConversationFlow(){
+  if(state.flowLoading)return;
+  state.flowLoading=true;
+  const body=$('conversationBody');
+  try{
+    const params=new URLSearchParams({limit:'500'});
+    const q=$('flowSearch').value.trim();if(q)params.set('q',q);
+    const data=await api('/api/admin/conversation-flow?'+params.toString());
+    const entries=data.items||[];
+    body.innerHTML=entries.length?entries.map(item=>`<tr><td><span class="ref-number">${Number(item.reference_no)}</span></td><td class="flow-time">${esc(item.timestamp||'—')}</td><td><span class="flow-event">${esc(item.event||'EVENT')}</span></td><td><div class="flow-message">${flowMessageMarkup(item.message||'')}</div></td></tr>`).join(''):`<tr><td colspan="4"><div class="empty"><div class="empty-icon">☷</div><strong>${q?'No matching events':'No conversation events yet'}</strong>${q?'Try another search.':'Start a voice conversation; AI and patient turns will appear here.'}</div></td></tr>`;
+    $('flowCount').textContent=`Showing ${entries.length} of ${data.total||0} events · Serial references: 1, 2, 3 … N`;
+    $('flowUpdated').textContent=`Updated ${new Date().toLocaleTimeString()}`;
+  }finally{state.flowLoading=false;}
+}
+async function loadAvailability(){const date=$('availabilityDate').value;if(!date){toast('Please choose a date.');return;}const data=await api('/availability/'+encodeURIComponent(date));const s=$('availabilitySummary');s.innerHTML=`<div class="mini-stat"><strong>${esc(data.date)}</strong> ${esc(data.weekday||'')}</div><div class="mini-stat"><strong>${data.is_open?'Open':'Closed'}</strong> clinic</div><div class="mini-stat"><strong>${Number(data.available_count||0)}</strong> available slots</div><div class="mini-stat"><strong>${esc(data.slot_interval_minutes)}</strong> min interval</div>`;$('availabilityNote').textContent=`Schedule mode: ${data.schedule_mode}. ${data.note||''}`;const grid=$('slotsGrid');if(!data.available_slots?.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">◷</div><strong>No available slots</strong>The clinic may be closed or all configured slots are reserved.</div>';return;}grid.innerHTML=data.available_slots.map(t=>`<div class="slot">${esc(t)}<small>Available</small></div>`).join('');}
+let autoRefreshBusy=false;
+async function autoRefreshDashboard(){
+  if(autoRefreshBusy || document.visibilityState==='hidden')return;
+  // Do not overwrite a detail drawer while an admin is editing a request.
+  if($('detailBackdrop').classList.contains('open'))return;
+  autoRefreshBusy=true;
+  try{
+    await Promise.all([loadStats(),loadRecent()]);
+    if($('view-appointments').classList.contains('active'))await loadAppointments(true);
+    if($('view-device').classList.contains('active'))await loadDeviceInfo();
+    if($('view-conversation').classList.contains('active'))await loadConversationFlow();
+    const updatedAt=new Date().toLocaleTimeString();
+    const status=$('liveStatus');
+    if(status){status.textContent=`Live · updated ${updatedAt}`;status.classList.remove('offline');}
+  }catch(error){
+    const status=$('liveStatus');
+    if(status){status.textContent='Waiting for backend…';status.classList.add('offline');}
+  }finally{autoRefreshBusy=false;}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoRefreshDashboard();});
+setInterval(autoRefreshDashboard,5000);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
+(async function init(){if(!$('availabilityDate').value)$('availabilityDate').value=new Date().toISOString().slice(0,10);try{await refreshAll();}catch(e){toast(e.message);$('recentBody').innerHTML=`<tr><td colspan="5"><div class="empty"><strong>Could not load dashboard</strong>${esc(e.message)}</div></td></tr>`;}})();
+</script>
+</body>
+</html>

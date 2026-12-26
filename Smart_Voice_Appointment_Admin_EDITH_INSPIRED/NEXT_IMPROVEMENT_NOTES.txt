@@ -1,0 +1,28 @@
+NEXT IMPROVEMENT — APPOINTMENT TIME VALIDATION + CONFIRMATION SAFETY
+
+Changes in this version:
+1. Time input is validated and normalized before it can be saved.
+   Examples: "10 AM" -> "10:00 AM"; "three thirty PM" -> "3:30 PM";
+   "15:30" -> "3:30 PM".
+2. If the patient says only "10" or "ten", the assistant asks whether that means AM or PM.
+3. Invalid time responses do not advance the conversation.
+4. Mixed confirmation such as "Yes, but change the date" is ambiguous and cannot authorize a booking save.
+5. Required appointment date and time are revalidated before confirmation and again before save.
+6. Test coverage includes common time formats, missing AM/PM, invalid time, and mixed yes/no safety.
+
+To test locally (mocked Google STT/TTS; no live API calls):
+    python TEST_LOCAL_FLOW.py
+
+Live Google Web Speech/gTTS access and physical ESP32 testing must still be completed on the user's machine.
+
+
+REAL SLOT VALIDATION (LOCAL CONFIGURED SCHEDULE)
+- Added backend/clinic_schedule.json with clearly labeled demo hours.
+- Date step checks that the clinic is open and that at least one unreserved slot remains.
+- Time step validates opening hours, slot interval, today's current time, and existing reservations.
+- When a requested slot is unavailable, the assistant offers up to three alternatives or the next available dates.
+- New slot_reservations table plus BEGIN IMMEDIATE transaction makes final reservation atomic and prevents concurrent duplicate time slots.
+- Existing active appointment rows are backfilled into slot_reservations when the backend starts.
+- Added GET /availability/{YYYY-MM-DD}, which displays only schedule/slot availability and no patient data.
+- Important: schedule values are demo examples until changed by the clinic. There is no live hospital/doctor system integration. Saved requests remain PENDING_ASSIGNMENT.
+- Test with: python TEST_LOCAL_FLOW.py and python TEST_SLOT_VALIDATION.py

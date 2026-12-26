@@ -1,0 +1,24 @@
+SMART VOICE APPOINTMENT — NEXT IMPROVEMENT
+
+1. Appointment time validation
+   - Accepts forms such as "10 AM", "3:30 PM", "15:30", "ten AM",
+     "three thirty PM", "quarter past ten AM", "noon" and "midnight".
+   - Saves time in a normalized form such as "10:00 AM".
+   - If the answer is only an hour (e.g. "10"), asks a follow-up: "Did you mean 10 AM or 10 PM?"
+   - Rejects unclear/non-time answers and repeats the time question.
+
+2. Confirmation safety
+   - "Yes, but change the date" and other mixed positive/negative answers are not accepted as final approval.
+   - Required date/time fields are revalidated before confirmation and save.
+
+3. Run tests
+   - Open a terminal in this project folder.
+   - Run: python TEST_LOCAL_FLOW.py
+   - The tests use mocked Google speech responses; a real STT/TTS and ESP32 test is still required.
+
+AM/PM clarification behavior (updated):
+- If the patient says "10 AM" or "ten PM", the backend parses the full time and validates the slot.
+- If the patient says only "10" or "ten", the assistant asks whether they mean 10 AM or 10 PM.
+- If the patient then answers AM/PM, the resolved time is sent through the same opening-hours, past-time, interval, and reservation checks as any full time answer.
+- If they repeat a full corrected time, that time is parsed and validated.
+- An AM/PM clarification cannot bypass slot validation or reserve a closed-hour slot.

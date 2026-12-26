@@ -1,0 +1,30 @@
+PUTER.JS GEMINI QUESTION ANSWERING
+
+No direct Gemini REST API call is used. No GEMINI_API_KEY setting is required.
+
+How it works:
+- The Python backend handles expected appointment answers locally.
+- When a patient asks a side-question or says something incompatible with the currently expected answer, the backend queues a short contextual prompt.
+- The local browser page /puter-bridge loads https://js.puter.com/v2/ and calls puter.ai.chat(prompt, { model: "google/gemini-3.8-flash", normalize: true, max_tokens: 180 }).
+- The browser posts the answer to the local backend. The backend speaks the answer and repeats the same pending appointment question.
+- Puter/Gemini cannot mutate appointment state or confirm a booking.
+
+First run:
+1. Start START_BACKEND.bat.
+2. In the opened Puter Gemini Bridge page, click "Enable Puter AI". Puter may open a temporary-account or authorization prompt; complete it.
+3. Click "Test Gemini response" to make one small live test call.
+4. Keep the bridge tab open while using the ESP32.
+
+Failure behavior:
+- If Puter or the network is unavailable, the backend logs the reason and gives a short fallback. The current step and collected data remain unchanged.
+- Increase PUTER_BRIDGE_TIMEOUT in backend/.env if your browser/model response is consistently slower, then restart backend.
+- Valid booking answers do not use Puter, so normal appointment collection remains available even if the bridge is offline.
+
+Privacy and scope:
+- The bridge page/API are restricted to the local computer and use a random per-run token.
+- Full mobile number is never sent in the Q&A context; at most the last four digits are included.
+- Appointment slot data is only as accurate as the configured clinic_schedule.json. It is a demo schedule until replaced with approved hospital hours.
+
+CURRENT BEHAVIOUR UPDATE (NATURAL PUTER AI)
+------------------------------------------
+The startup greeting uses pre-generated fixed audio. Puter Gemini answers genuine patient side-questions. Routine booking follow-up questions use generic fixed prompts with pre-generated PCM files in runtime/tts_cache/, so they do not wait for a new model wording request or TTS generation. If a fixed-question file is missing, Edge TTS (gTTS fallback) creates and saves it. Personalized confirmation read-backs and dynamic clarifications use on-demand TTS and are not saved to disk. Python alone validates data, checks appointment availability, and controls saving after explicit consent.

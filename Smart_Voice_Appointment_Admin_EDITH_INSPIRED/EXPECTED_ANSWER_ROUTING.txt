@@ -1,0 +1,24 @@
+EXPECTED ANSWER VALIDATION + CONDITIONAL GEMINI ROUTING
+=====================================================
+
+Every booking step validates the type of answer expected before the state machine accepts it.
+
+- Health problem: recognized symptom/illness/check-up description.
+- Symptom duration: duration or time phrase such as “since yesterday” / “for two days”.
+- Yes/No: a definite supported yes/no alias; ambiguous answers are not forced.
+- Patient/doctor name: a plausible name; common filler, date/time, and unrelated phrases are rejected.
+- Mobile: exactly 10 Indian mobile digits after parsing spoken digits/groups.
+- Date: a recognized date expression; past dates are recognized but still rejected by booking validation.
+- Time: a parsed time, or an hour that needs an AM/PM clarification.
+- AM/PM, flexibility, and final confirmation: the matching value type only.
+
+Routing rules
+-------------
+1. A valid expected answer is processed by the existing deterministic booking flow; no Gemini call is made.
+2. A clear patient question interrupts the flow and is routed to Gemini.
+3. A non-empty answer that does not match the expected field type is also routed to Gemini with the current step and expected answer type.
+4. If the utterance is a real question, Gemini answers it using only supplied trusted context. If it is not a clear question, Gemini gives a short clarification instead of guessing.
+5. After either response, the exact pending booking question is repeated. Invalid turns are not stored and do not change the conversation step or collected fields.
+6. The final confirmation remains deterministic: Gemini cannot submit/confirm a booking.
+
+Gemini question answering uses the local Puter.js browser bridge; no Google Gemini API key is required. Start START_BACKEND.bat, keep the Puter bridge tab open, and click Enable Puter AI. If the bridge is unavailable, the backend gives a short fallback and preserves the current step.

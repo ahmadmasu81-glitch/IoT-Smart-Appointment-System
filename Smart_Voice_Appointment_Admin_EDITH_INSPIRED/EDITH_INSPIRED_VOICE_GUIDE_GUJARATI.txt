@@ -1,0 +1,29 @@
+SMART VOICE APPOINTMENT — E.D.I.T.H.-INSPIRED VOICE PRESET
+==========================================================
+
+Voice style:
+- Clear, composed, lightly futuristic US-English assistant delivery.
+- Uses the available Edge neural voice en-US-AvaNeural with slightly slower pacing and a very mild pitch lift.
+- Adds clear EQ, gentle compression, output gain, and a limiter.
+- This is an original stock voice with broad style direction, not an exact copy or clone of the E.D.I.T.H. film character's original voice.
+
+Defaults in backend/.env.example:
+  TTS_ENGINE=edge
+  EDGE_TTS_VOICE=en-US-AvaNeural
+  EDGE_TTS_RATE=-2%
+  EDGE_TTS_VOLUME=+8%
+  EDGE_TTS_PITCH=+1Hz
+  VOICE_PROFILE=edith-inspired-calm-futuristic-assistant
+  TTS_TLD=com
+  TTS_PITCH_FACTOR=1.02
+  TTS_VOLUME_GAIN=1.85
+
+How to try it:
+1. Run START_BACKEND.bat and let dependencies install.
+2. Run PREVIEW_ASSISTANT_VOICE.bat to create runtime/voice_preview.wav.
+3. Listen to the WAV on your laptop before testing the ESP32 speaker.
+4. Keep the Puter bridge, booking flow and dashboard as usual; this change only affects spoken TTS output.
+
+If the voice sounds too bright, set EDGE_TTS_PITCH=+0Hz. If too quick, set EDGE_TTS_RATE=-4%. If too loud or distorted, lower TTS_VOLUME_GAIN to 1.5. Save backend/.env and restart the backend after changing settings.
+
+When Edge TTS is unavailable the project falls back to gTTS US English, but that fallback cannot guarantee the same voice identity. The ESP32 output remains 24 kHz mono signed 16-bit PCM; no .ino re-upload is needed.

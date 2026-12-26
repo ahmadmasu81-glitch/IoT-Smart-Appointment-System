@@ -1,0 +1,14 @@
+GUJARATI / HINDI YES-NO SUPPORT
+
+The spoken AI questions and TTS remain English. At steps that expect yes/no, the patient may answer in English, Romanized Gujarati/Hindi, Gujarati script, or Hindi script.
+
+YES examples: yes, yeah, ha, haa, haan, han, haan ji, bilkul, barabar, હા, હાં, હા જી, हाँ, हां, जी हाँ, ठीक है.
+NO examples: no, nope, na, naa, nahi, nahin, nai, nathi, ના, નહીં, નહિ, નથી, नहीं, नही, ना.
+
+For yes/no turns, Google STT tries en-IN first, then the prepared audio with en-US, gu-IN, and hi-IN fallbacks. Classification preserves Gujarati/Devanagari text and recognizes Romanized aliases. Unclear or mixed answers such as “haan but change the date” are not treated as consent; the same question is repeated.
+
+The .ino firmware does not need to be re-uploaded for this backend-only change. Replace backend/main.py and restart START_BACKEND.bat.
+
+Additional Gujarati speech aliases: “yas/yash” and Gujarati-script “યસ/યેસ/યશ/યેશ” are normalized to YES. Spoken “no/naa” and Gujarati-script “નો/નૉ” are normalized to NO during Yes/No questions.
+
+Latest phonetic aliases: for YES, say “yas/yash/yesh” or Gujarati-script “યસ/યેસ/યશ/યેશ”. For NO, say “na/naa/no/noo” or Gujarati-script “ના/નો/નૉ/નોં/નહીં/નથી”. These aliases are only interpreted at Yes/No questions. Restart START_BACKEND.bat after replacing the backend. No .ino upload is needed.

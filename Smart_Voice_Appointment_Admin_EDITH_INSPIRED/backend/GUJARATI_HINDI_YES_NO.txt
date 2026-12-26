@@ -1,0 +1,14 @@
+GUJARATI / HINDI YES-NO SUPPORT
+
+The AI voice and all questions remain English. At binary steps, the backend now accepts common spoken answers in English, Romanized Hindi/Gujarati, and native Hindi/Gujarati text returned by Google STT.
+
+YES examples: yes, yeah, ha, haa, haan, han, haan ji, bilkul, barabar, હા, હાં, હા જી, हाँ, हां, जी हाँ.
+NO examples: no, nope, na, naa, nahi, nahin, na ji, nathi, ના, નહીં, નથી, नहीं, नही, ना.
+
+On yes/no-only turns, speech recognition tries en-IN first, then normalized English alternatives and Gujarati/Hindi language fallback if needed. Unclear or mixed answers like “haan but change the date” are not treated as approval; the same question is repeated.
+
+No .ino re-upload is required because this is a Python backend-only update. Restart START_BACKEND.bat after replacing backend/main.py.
+
+Additional Gujarati speech aliases: “yas/yash” and Gujarati-script “યસ/યેસ/યશ/યેશ” are normalized to YES. Spoken “no/naa” and Gujarati-script “નો/નૉ” are normalized to NO during Yes/No questions.
+
+Latest phonetic aliases: for YES, say “yas/yash/yesh” or Gujarati-script “યસ/યેસ/યશ/યેશ”. For NO, say “na/naa/no/noo” or Gujarati-script “ના/નો/નૉ/નોં/નહીં/નથી”. These aliases are only interpreted at Yes/No questions. Restart START_BACKEND.bat after replacing the backend. No .ino upload is needed.

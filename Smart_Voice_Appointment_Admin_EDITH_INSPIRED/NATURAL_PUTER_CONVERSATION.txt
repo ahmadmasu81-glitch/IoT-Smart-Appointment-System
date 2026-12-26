@@ -1,0 +1,12 @@
+NATURAL PUTER GEMINI CONVERSATION
+=================================
+
+The startup greeting uses a pre-generated fixed audio file; patient side-question answers use Puter Gemini. Routine booking questions use pre-generated fixed speech files, which are replayed on later turns without another model or TTS generation call.
+
+The backend does NOT let the model write directly to the database. Python decides which required field is still missing, checks the patient answer, validates name/mobile/date/time/Yes-No, checks slots, and permits saving only after explicit final confirmation.
+
+If the patient answers the current field, Python validates and saves it in the session, then plays the fixed audio for the next missing field. If the patient asks another question, Puter answers it and the assistant resumes the same pending field. Dynamic clarifications and personalized read-backs still use on-demand TTS.
+
+Generic fixed booking prompts have pre-generated PCM files in runtime/tts_cache/. Missing files are created automatically and reused on later turns. Only generic prompts are persisted; patient-specific text is never saved in the disk audio cache. If the Puter bridge is unavailable, ordinary booking still works. Only unrelated patient questions get the “Gemini is not active right now” notice, followed by the same pending question. For patient side-question answers, click Enable Puter AI in the bridge page before powering the ESP32. The fixed greeting and booking questions do not require Puter.
+
+Puter processes voice transcripts and may receive relevant appointment context. The full mobile number is not sent as a field value; only its last four digits are available for read-back. The browser Puter bridge must remain open and enabled.

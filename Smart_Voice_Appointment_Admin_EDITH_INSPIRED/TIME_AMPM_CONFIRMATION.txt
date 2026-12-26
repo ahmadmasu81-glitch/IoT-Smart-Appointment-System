@@ -1,0 +1,22 @@
+APPOINTMENT TIME + MULTILINGUAL AM/PM CONFIRMATION
+
+Behavior:
+1. If the patient has already supplied a complete appointment time in any earlier booking answer, do not ask the time question again. Validate and retain the time, then move to the next missing booking field.
+2. If the patient says only an hour (for example, "10", "ten", "દસ વાગ્યે", "दस बजे", or "10 बजे"), preserve that hour and ask only: "Just to confirm, did you mean 10 AM or 10 PM? Please say AM or PM." Do not ask for the complete time again.
+3. Understand English, Gujarati, Hindi, and common Romanized Gujarati/Hindi time expressions. Examples include AM / PM, A M / P M, "એ એમ" / "પી એમ", "ए एम" / "पी एम", સવારે / सुबह / savare, બપોરે / दोपहर / bapore, સાંજે / शाम / sanje, and રાત્રે / रात / raat.
+4. If the patient says only the period (AM/PM, morning/evening, etc.), combine it with the previously captured hour. If they correct the complete time, use the newly stated hour and period rather than the old hour.
+5. Every resolved time—whether direct, multilingual, or clarified—uses the same clinic opening-hours, date, past-time, interval, and reservation availability validator. Understanding AM/PM does not bypass slot validation.
+6. A previous answer that already contains a full AM/PM time skips the separate time question. A previous answer that contains only an hour skips the full time question and asks only the AM/PM clarification.
+
+Examples:
+- "10 AM" -> parse and validate directly; do not ask AM/PM.
+- "સવારે દસ વાગ્યે" / "सुबह दस बजे" -> parse as 10 AM; do not ask AM/PM.
+- "દસ વાગ્યે એ એમ" / "10 ए एम" -> parse as 10 AM; do not ask AM/PM.
+- "આવતીકાલે સવારે દસ વાગ્યે" -> date and time are captured from the same answer; skip the separate time question.
+- "આવતીકાલે દસ વાગ્યે" -> capture the date and hour, then ask only whether the hour means AM or PM.
+- "10" -> ask only whether the hour means AM or PM.
+- "10" then "ए एम" -> validate 10:00 AM.
+- "10" then "પી એમ" -> interpret as 10:00 PM and reject it if the configured clinic schedule is closed.
+- "10" then "Actually, 3 PM" -> use 3:00 PM and validate that corrected time.
+
+The included clinic_schedule.json is demonstration data. Configure real clinic hours before production use. This feature is implemented in the Python backend; ESP32 firmware does not need to be recompiled for this change.

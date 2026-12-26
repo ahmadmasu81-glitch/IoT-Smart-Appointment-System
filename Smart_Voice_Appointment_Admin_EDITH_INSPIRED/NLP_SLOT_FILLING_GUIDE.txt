@@ -1,0 +1,44 @@
+SMART VOICE APPOINTMENT — NLP SLOT FILLING GUIDE
+
+WHAT WAS ADDED
+- backend/nlp_slot_filler.py provides local intent classification and entity extraction.
+- It is a lightweight deterministic NLP pipeline (patterns/rules), not a trained neural network and it does not need a model download or API key.
+- Python validates extracted candidates before updating appointment data.
+- Multiple details can be extracted from one patient utterance, then the assistant asks only for the next missing field.
+
+EXAMPLE
+Patient: "I have a fever for two days, my name is Jamie Parker, my mobile number is 9876543210, and I need an appointment tomorrow at 10 AM."
+
+The NLP module can propose:
+- problem: I have a fever
+- symptom duration: for two days
+- patient name: Jamie Parker
+- phone: 9876543210
+- appointment date: tomorrow
+- appointment time: 10 AM
+
+Backend re-validates the date/time against the currently configured clinic schedule. It does not submit a booking until all required fields are valid and the patient gives a clear final confirmation.
+
+SUPPORTED INTENTS
+- booking_slot_fill
+- patient_question
+- mixed_question_and_booking_details
+- unclassified / empty
+
+FIELDS
+- problem, symptom duration, previous hospital visit
+- patient name, labelled mobile number
+- specific doctor / preferred doctor
+- appointment date/time
+- time flexibility
+
+TESTS
+Run from the project directory:
+  .venv\Scripts\python.exe TEST_NLP_SLOT_FILLER.py
+  .venv\Scripts\python.exe TEST_NLP_FORM_FILL.py
+
+LIMITATIONS
+- This is not a medical diagnosis model.
+- The default clinic schedule is a demo and must be replaced by a hospital-approved schedule.
+- Speech recognition may still mishear names, numbers or symptoms; the assistant should clarify uncertain fields rather than assume.
+- Puter Gemini answers patient side-questions; the Python backend remains authoritative for appointment data and confirmation.

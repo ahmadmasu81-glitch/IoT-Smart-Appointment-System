@@ -1,0 +1,8 @@
+E.D.I.T.H.-INSPIRED VOICE PROFILE
+=================================
+
+This project uses the independent Microsoft Edge neural stock voice en-US-AvaNeural with a clear, composed, lightly futuristic US-English delivery. The preset tunes pace, pitch, EQ, loudness, and compression; it does not clone or exactly reproduce the original E.D.I.T.H. film voice.
+
+Primary defaults: -2% rate, +1 Hz pitch, +8% voice volume, 1.85x output gain, compressor and limiter. gTTS US English is the fallback if Edge TTS is offline and may sound different.
+
+A voice preview can be generated with PREVIEW_ASSISTANT_VOICE.bat after setup. Output goes to runtime/voice_preview.wav. Existing ESP32 output remains 24 kHz mono 16-bit PCM.

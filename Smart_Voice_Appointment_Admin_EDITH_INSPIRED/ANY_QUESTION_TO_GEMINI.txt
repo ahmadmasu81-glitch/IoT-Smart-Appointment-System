@@ -1,0 +1,34 @@
+PUTER GEMINI: GENERAL PATIENT QUESTION ROUTING
+
+Behavior
+- A valid answer matching the current booking field remains on the existing Python booking flow.
+- If the patient asks a separate question, including a question mixed with a short answer, the utterance is routed to Puter.js Gemini.
+- If the transcript is invalid for the current field, it is routed to Gemini for a concise clarification or answer.
+- After Gemini responds, the exact pending booking question is asked again. Collected patient data and booking state are preserved.
+- Gemini cannot save, confirm, reject, or reschedule a booking. The Python backend controls all booking actions.
+
+Examples routed to Puter Gemini
+- What time does the clinic open
+- What's the hospital's opening time
+- Can I reschedule my appointment
+- I have a fever, should I be worried
+- I want to know if parking is available
+- What happens if I miss my appointment
+- Yes, but what time does the clinic open
+
+Examples that remain normal booking answers
+- I have a fever (problem)
+- Jamie Smith (name)
+- 9876543210 (phone)
+- tomorrow (date)
+- 10 AM (time)
+- yes / no (binary question)
+
+Puter bridge page must be open and enabled in the local browser for Gemini responses. If the bridge is unavailable, the booking state is preserved and a fallback is spoken.
+
+
+Routine booking transitions: for every valid field answer, Python validates and records the answer, then plays the saved fixed question audio for the next missing field. These fixed-question PCM files are created in the background at startup, reused on later turns, and regenerated with TTS if missing. Puter Gemini is still used for patient side-questions, wrong-answer explanations, and the personalized final confirmation; the greeting comes from the audio cache. Only unrelated patient questions receive the Gemini-inactive notice when Puter is unavailable. Unique question steps are capped at 10; retries, AM/PM clarification, and patient side-questions do not count as new booking fields.
+
+CURRENT BEHAVIOUR UPDATE (NATURAL PUTER AI)
+------------------------------------------
+When connected, Puter Gemini answers patient side-questions. The greeting comes from fixed saved audio. Routine fixed booking questions use saved audio files rather than another model call. Python chooses/validates the current booking field. When Puter is down, ordinary booking answers still work from the audio cache; unrelated questions receive “Gemini is not active right now,” followed by the same pending booking question. Python alone validates data, checks appointment availability, and controls saving after explicit consent.

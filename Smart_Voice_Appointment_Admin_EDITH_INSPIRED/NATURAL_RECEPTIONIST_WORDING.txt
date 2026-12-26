@@ -1,0 +1,27 @@
+Natural receptionist wording update
+===================================
+
+The English voice prompts were rewritten to sound conversational rather than like a form being read aloud. The prompts:
+- use short, warm phrases such as "I see", "Thanks for telling me", and "What would suit you?";
+- ask one question at a time;
+- do not speak Gujarati/Hindi aliases aloud on every Yes/No question (the backend recognition still supports them);
+- ask for clarification naturally when speech is unclear;
+- read back the appointment in a conversational summary before asking for consent;
+- format symptom duration and the date for more natural speech;
+- keep Gemini Q&A interruptions and resume the exact pending booking question afterward.
+
+Main change: backend/main.py -> get_messages() and confirmation_text().
+No firmware pin, button, microphone, speaker, HTTP route, database schema or Gemini routing was changed for this prompt wording update.
+
+Checks run:
+- TEST_LOCAL_FLOW.py
+- TEST_SLOT_VALIDATION.py
+- TEST_ADMIN_DASHBOARD.py
+- TEST_AUTO_OPEN_AND_REFRESH.py
+- TEST_CONVERSATION_CONSOLE.py
+- TEST_PUTER_QUESTION_ROUTING.py
+All passed in the local/mock environment. A live Google STT/TTS/Gemini hardware run remains necessary.
+
+CURRENT BEHAVIOUR UPDATE (NATURAL PUTER AI)
+------------------------------------------
+The fixed audio cache supplies the greeting; Puter Gemini answers patient side-questions. Routine booking questions use pre-generated fixed audio files, avoiding a model and TTS wait on every field transition. Missing audio files are generated automatically. Dynamic clarification and personalized confirmation audio is synthesized on demand and is not persisted. Python chooses and validates the current booking field, checks appointment availability, and controls saving after explicit consent.

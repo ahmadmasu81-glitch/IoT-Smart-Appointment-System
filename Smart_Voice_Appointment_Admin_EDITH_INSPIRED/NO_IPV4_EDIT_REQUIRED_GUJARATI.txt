@@ -1,0 +1,21 @@
+SMART VOICE APPOINTMENT — NO MANUAL IPv4 IN ESP32 FIRMWARE
+==========================================================
+
+ESP32 માટે backend PCનું IPv4 અહીં લખવાની જરૂર નથી અને router DHCPથી IP બદલે તો પણ .ino edit/recompile/re-upload કરવાની જરૂર નથી.
+
+Firmwareમાં આ fixed hostname છે:
+    SERVER_HOSTNAME = "smartvoice"
+
+દરેક /start અને /audio request પહેલાં firmware MDNS.queryHost("smartvoice")થી PCનો હાલનો IPv4 શોધે છે. મળેલા IPનો ઉપયોગ તે request માટે જ runtimeમાં થાય છે; આ IP source codeમાં save થતો નથી.
+
+PCના backendમાં પણ smartvoice.local mDNS નામ publish થાય છે. Backend દર 15 સેકન્ડે PCનું active LAN IPv4 ફરી ચકાસે છે. DHCPથી IP બદલાય તો તે mDNS record/socketને નવી address પર આપમેળે ફરી publish કરે છે. તેથી ESP32ને બદલાયેલા IPv4 વિશે જાણવાની જરૂર નથી.
+
+એક વખતનું initial setup:
+1) firmware/SmartVoiceAppointment/SmartVoiceAppointment.ino ખોલો.
+2) માત્ર WIFI_SSID અને WIFI_PASSWORD ને તમારા Wi-Fi/હોટસ્પોટ પ્રમાણે સેટ કરો.
+3) ESP32 Core 2.0.17 તથા ESP32 Dev Module પસંદ કરીને sketch એક વખત upload કરો.
+4) પછી PC/backendની IPv4 બદલાય ત્યારે .inoમાં કશું બદલશો નહીં અને firmware ફરી upload કરવાની જરૂર નથી.
+
+PC તથા ESP32 એક જ Wi-Fi/LAN પર હોવા જરૂરી છે. START_BACKEND.bat ચાલુ રાખો. ESP32 Serial Monitorમાં "Backend mDNS resolved: smartvoice.local -> ..." દેખાશે. તે debug log છે, firmwareમાં manually બદલવાનું field નથી.
+
+નોંધ: Wi-Fiનું નામ/password, PCનો hostname `smartvoice` અને port `8000` configuration છે. Wi-Fi network બદલાય અથવા router multicast/client isolation રોકે તો mDNS discovery નિષ્ફળ થઈ શકે છે; તે IPv4 editની સમસ્યા નથી.

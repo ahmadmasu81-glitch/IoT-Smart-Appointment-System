@@ -1,0 +1,39 @@
+YES/NO VOICE RECOGNITION — RELIABILITY UPDATE
+
+What changed in backend/main.py:
+- Yes/no prompts now explicitly ask the patient to say only “yes” or “no”.
+- For short binary answers, the backend tries the original audio and a processed copy with silence padding and capped normalization.
+- Short audio is no longer immediately rejected at the general 250 ms threshold for yes/no steps; the backend gives a spoken retry prompt while keeping the same step.
+- Google STT alternatives are extracted from both nested and flatter response shapes.
+- If a first guess is not a clear yes/no (for example, “yesterday”), the backend retries the processed clip and English-US recognition before returning an unclear answer.
+- A missing or ambiguous answer never silently advances the conversation or submits a booking.
+- Recognizes common answers including yes, yeah, yep, sure, uh-huh, no, nope, nah, no thanks, and not really. Mixed responses such as “yes, but change the date” remain ambiguous and require clarification.
+
+Testing: Python syntax, phrase classification, alternative transcript retry, audio padding, short-recording retry, complete appointment flow, and confirmation-only save are covered by local/mock tests. Live Google STT and ESP32 hardware tests are still required.
+
+Gujarati/Hindi aliases now accepted at binary-answer steps: ha, haa, haan, han, na, naa, nahi, nahin, Gujarati-script હા/હાં/ના/નહીં, and Hindi-script हाँ/हां/ना/नहीं. English TTS stays unchanged.
+
+Gujarati/Hindi binary answer improvement: accepts ha/haa/haan/han, na/naa/nahi/nahin/nai/nathi, plus Gujarati script (હા/હાં/ના/નહીં/નથી) and Hindi script (हाँ/हां/ना/नहीं). Binary turns try Gujarati and Hindi Google recognition as fallbacks if English STT is unclear. TTS and AI prompts remain English; unclear/mixed replies are retried safely.
+
+
+LATEST YES/NO FUNCTION FIX
+
+- Yes/no classifier supports English, Romanized Hindi/Gujarati, Gujarati script, and Hindi script.
+- STT alternatives are extracted recursively from nested `alternative`, `alternatives`, `result`, and `results` response structures.
+- Yes/no audio tries original and padded/normalized audio; fallback recognition attempts English-US, Gujarati, and Hindi when earlier attempts cannot classify the answer.
+- Mixed answers such as “yes, but change the date” stay unconfirmed. A clear “yes” or “no” can advance only the current yes/no step; unclear speech repeats that same question.
+- Local test coverage added for “ha/haan/haa/han”, “na/naa/nahi/nahin/nhi/nathi”, “હા/હાં/ના/નથી”, and “हाँ/हां/ना/नहीं”.
+
+
+FUNCTION FIX APPLIED
+
+- `classify_yes_no()` is the single decision function used by `yes_answer()` and `no_answer()` in the appointment flow.
+- It recognizes English yes/no, Romanized Hindi/Gujarati (ha/haa/haan/han; na/naa/nahi/nahin/nhi/nathi), Gujarati script (હા/હાં/ના/નથી), and Hindi script (हाँ/हां/ना/नहीं).
+- `extract_stt_candidates()` now handles nested Google STT response layouts recursively, including `result/results` and `alternative/alternatives`.
+- Binary speech tries original and padded/normalized audio, with English, Gujarati, and Hindi recognition attempts when the answer is unclear.
+- The state-machine tests verify Gujarati/Hindi Yes/No actually advances the proper question and stores the intended Yes/No value.
+- A backend-only fix: restart Python backend after replacing `backend/main.py`; do not re-upload `.ino` for this change.
+
+Latest alias fix: English/Romanized “yas”, “yash”, “yesh”, and Gujarati-script “યસ”, “યેસ”, “યશ”, “યેશ” map to YES; “નો/નૉ/નોં” map to NO in Yes/No-only turns. Restart the backend after replacing backend/main.py; no .ino re-upload is needed.
+
+Gujarati pronunciation fix: “yas/yash/yesh” and Gujarati-script “યસ/યેસ/યશ/યેશ” are accepted as YES. Gujarati-script “ના/નો/નૉ/નોં/નહીં/નહિ/નહિં/નથી” are accepted as NO. Backend-only change: restart Python backend; do not re-upload ESP32 firmware.

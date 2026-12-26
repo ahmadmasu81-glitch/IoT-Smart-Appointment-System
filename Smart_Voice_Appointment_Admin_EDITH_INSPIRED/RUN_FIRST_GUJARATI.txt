@@ -1,0 +1,29 @@
+SMART VOICE APPOINTMENT — પ્રથમ વખત ચલાવવાની રીત (ગુજરાતી)
+
+1) ZIP Extract કરો.
+2) START_BACKEND.bat પર double-click કરો.
+3) પહેલી વાર Python virtual environment બનાવાશે અને જરૂરી packages install થશે.
+4) backend/.env.example માંથી backend/.env બનશે. Gemini API key નાખવાની જરૂર નથી.
+5) Backend ready થયા પછી browserમાં બે pages ખૂલશે: Puter Gemini Bridge અને Admin Dashboard.
+6) Puter Gemini Bridge page પર “Enable Puter AI” દબાવો. જરૂરી હોય તો Puter authorization/temporary-user window પૂર્ણ કરો. પછી “Test Gemini response” દબાવી live connection ચકાસો.
+7) Fixed greeting અને booking questions માટે Puter AI જરૂરી નથી. દર્દીના અલગ પ્રશ્નોના જવાબ માટે bridge page ખુલ્લું રાખીને Enable Puter AI કરો.
+8) Normal operationમાં fixed greeting અને booking questionsની saved audio વપરાય છે; દર્દીના અલગ પ્રશ્નોના જવાબ માટે Puter Gemini વપરાય છે. Fixed booking questionsની speech files backend startup વખતે runtime/tts_cache/માં તૈયાર થાય છે અને પછી એ જ audio સીધું વગાડાય છે; દરેક વખતે model/TTSની રાહ જોવી પડતી નથી.
+9) Python NLP/backend દર્દીના જવાબમાંથી problem, duration, name, mobile, doctor preference, date/time વગેરે ઓળખી validate કરે છે. મળેલી વિગતો ફરી નહીં પૂછાય; ખૂટતી જ વિગતો natural રીતે પૂછાય.
+10) દર્દી વચ્ચે બીજો પ્રશ્ન પૂછે તો Puter Gemini તેનો જવાબ આપે છે અને એ જ pending booking fieldથી conversation ફરી ચાલુ થાય છે.
+11) સામાન્ય booking questions માટે Pythonમાં fixed question text અને તેની pre-generated PCM audio cache છે. File ન મળે તો TTSથી બનાવે અને save કરે છે. Patient-specific confirmation અથવા dynamic answer માટે જ on-demand TTS થાય છે. Side-questionના AI જવાબ માટે Puter bridge જરૂરી છે.
+12) Backend/AI error આવે તો browser bridge enabled છે કે નહીં, internet connection અને Puter pageમાં બતાવેલો error ચકાસો.
+
+મહત્ત્વપૂર્ણ:
+- GEMINI_API_KEY નથી અને જરૂરી નથી. Google Gemini REST API સીધી call થતી નથી; Puter.js browser page AI call કરે છે.
+- Puter bridge page ખુલ્લું અને Enabled રાખવું જરૂરી છે. Page બંધ હોય તો extra Q&A fallback આપશે, પરંતુ booking step આગળ નહીં વધે.
+- ESP32ની .ino ફરી upload કરવાની જરૂર નથી; આ update Python backend/ browser bridgeમાં છે.
+- backend/clinic_schedule.json માંના hours demo છે. વાસ્તવિક હોસ્પિટલના hours નાખ્યા વિના confirmed appointment ન ગણશો.
+- Admin dashboard default local login admin / ChangeMe123! છે; બીજા device પર access આપતાં પહેલાં backend/.env માં ADMIN_PASSWORD બદલો.
+
+
+VOICE PROFILE (based on the supplied sample's general qualities)
+- Primary: a clear, composed E.D.I.T.H.-inspired US-English neural voice (en-US-AvaNeural), with a mild pitch lift and clearer tone. This is not an exact character voice clone.
+- If you want to hear a preview before using the ESP32, run PREVIEW_ASSISTANT_VOICE.bat after START_BACKEND.bat has installed the packages. It writes runtime/voice_preview.wav.
+- Edge TTS needs internet. If it is unavailable, the backend automatically tries Google Translate TTS.
+- The voice is inspired by broad sound characteristics only; it is not an exact film/actor voice clone.
+- No ESP32 .ino re-upload is required; the PCM output format stays at 24 kHz mono 16-bit.

@@ -1,0 +1,55 @@
+ARDUINO IDE COMPILE FIX — ESP32 DEVKIT V1
+===========================================
+
+This package contains TWO separate Arduino sketches. They must be opened and compiled separately:
+
+1) Main appointment firmware:
+   SmartVoiceAppointment/SmartVoiceAppointment.ino
+
+2) Audio hardware test:
+   AudioHardwareTest/AudioHardwareTest.ino
+
+Do not copy both .ino files into one folder. Arduino treats all .ino files in a sketch folder as tabs in one program. Since both sketches define setup() and loop(), combining them causes redefinition compile errors.
+
+REQUIRED BOARD PACKAGE
+----------------------
+- Arduino IDE: 2.x recommended.
+- Boards Manager package: "esp32 by Espressif Systems" version 2.0.17.
+- Board selection: Tools > Board > ESP32 Arduino > ESP32 Dev Module.
+- Select the COM port for your board.
+
+WHY VERSION 2.0.17?
+-------------------
+The firmware uses the legacy ESP-IDF I2S API from `driver/i2s.h` (for example i2s_driver_install and i2s_read). Arduino-ESP32 Core 3.x migrated to a redesigned I2S API. This source has not yet been ported to the Core 3.x I2SClass API, so use Core 2.0.17 for this package.
+
+STEPS
+-----
+1. Extract the ZIP fully to a normal writable folder (not inside the ZIP preview).
+2. Open Arduino IDE.
+3. Go to Tools > Board > Boards Manager.
+4. Search for "esp32".
+5. Select "esp32 by Espressif Systems" and install version 2.0.17.
+6. Open the main sketch using File > Open:
+   firmware\SmartVoiceAppointment\SmartVoiceAppointment.ino
+7. Choose Tools > Board > ESP32 Arduino > ESP32 Dev Module.
+8. Choose the correct COM port.
+9. Click Verify (checkmark) before Upload.
+10. To test only the audio hardware, close the main sketch and open:
+    firmware\AudioHardwareTest\AudioHardwareTest.ino
+
+NO EXTRA LIBRARIES
+------------------
+WiFi.h, HTTPClient.h, LittleFS.h, and driver/i2s.h are supplied by the selected ESP32 board package. Do not install unrelated libraries with those names from Library Manager.
+
+IF IT STILL FAILS
+-----------------
+In Arduino IDE: File > Preferences > enable "Show verbose output during compilation".
+Copy the FIRST actual `error:` line and about 10 lines above/below it. `exit status 1` is only the final summary and is not the root cause.
+
+STABLE NETWORK ADDRESS (NO MANUAL LAPTOP IP)
+---------------------------------------------
+- The backend advertises `smartvoice.local` over mDNS on the PC's LAN interface.
+- The ESP32 firmware calls `MDNS.queryHost("smartvoice", ...)` and uses the resolved current IPv4 for HTTP.
+- Do not put a numeric laptop IP in the firmware. Do not change `SERVER_HOSTNAME` unless you also change `MDNS_HOSTNAME` in backend/.env.
+- Run the backend first, then reset the ESP32. Both devices must be on the same Wi-Fi/LAN; guest Wi-Fi/client isolation can block mDNS.
+- The mDNS API is included with the required ESP32 Core 2.0.17 package; no separate Arduino library is needed.

@@ -1,0 +1,50 @@
+ESP32 DevKit V1 + INMP441 + MAX98357A AUDIO HARDWARE TEST
+
+IMPORTANT
+- This sketch is a local hardware test only. It does NOT use Wi-Fi, Gemini or the appointment backend.
+- - The production voice appointment firmware is `SmartVoiceAppointment/SmartVoiceAppointment.ino`.
+- The audio hardware test is a separate sketch: `AudioHardwareTest/AudioHardwareTest.ino`.
+- Do not place both `.ino` files in the same Arduino sketch folder; the sketches are intentionally kept in separate matching-name folders.
+- The test sketch includes the I2S MCLK fix (mck_io_num = I2S_PIN_NO_CHANGE) for both devices.
+
+INMP441 -> ESP32 DevKit V1
+VDD        -> 3V3 (never 5V)
+GND        -> GND
+SCK/SCLK   -> GPIO26
+WS/LRCLK   -> GPIO25
+SD/DOUT    -> GPIO33
+L/R        -> GND (left channel)
+
+MAX98357A -> ESP32 DevKit V1
+VIN        -> 5V/VIN or regulated 5V supply
+GND        -> GND (common ground)
+BCLK       -> GPIO27
+LRC/LRCLK  -> GPIO14
+DIN        -> GPIO22
+SD_MODE/SD -> 3V3 to enable (common breakout behavior)
+GAIN       -> leave unconnected for default gain
+SPK+       -> Speaker +
+SPK-       -> Speaker -
+Never connect SPK+ or SPK- to GND or an ESP32 GPIO.
+Use a 3W 4-ohm speaker for this wiring guide.
+
+PUSH BUTTON / LED
+Button terminal 1 -> GPIO32
+Button terminal 2 -> GND
+Onboard LED -> GPIO2 if fitted; this sketch turns it on while monitoring.
+
+TEST
+1. In Arduino IDE Boards Manager install **esp32 by Espressif Systems version 2.0.17**. This sketch uses the legacy `driver/i2s.h` API; ESP32 core 3.x changed that API.
+2. Open only `firmware/AudioHardwareTest/AudioHardwareTest.ino` in Arduino IDE.
+3. Choose **ESP32 Dev Module** and the correct COM port.
+4. Compile, then upload and open Serial Monitor at 115200 baud.
+5. Two test tones (1 kHz and 1.5 kHz) should play at startup.
+6. Hold the button and speak near the INMP441. The sound should play through the speaker.
+7. Release the button to stop monitoring.
+
+TROUBLESHOOTING
+- If the startup tones play but microphone setup fails, copy the exact Serial Monitor error.
+- Start at low speaker volume. Keep speaker away from microphone to avoid feedback.
+- If audio distorts, change MIC_GAIN to 1; if very quiet, try 3 carefully.
+- All module grounds must be common. Do not feed the ESP32 board from two 5V sources at once.
+- The source has been updated and inspected, but the code has not been compiled/uploaded on a physical board in this environment.

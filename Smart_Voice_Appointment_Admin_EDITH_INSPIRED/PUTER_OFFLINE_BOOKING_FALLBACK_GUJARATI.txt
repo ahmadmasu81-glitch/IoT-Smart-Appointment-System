@@ -1,0 +1,17 @@
+PUTER OFFLINE હોય તો પણ APPOINTMENT BOOKING ચાલુ રહેશે
+===================================================
+
+- Puter Gemini ચાલુ હોય તો natural conversation અને દર્દીના અલગ પ્રશ્નોના જવાબ Puter આપશે.
+- Puter જવાબ ન આપે અથવા bridge બંધ હોય તો normal booking અટકશે નહીં. Python local fallback question દ્વારા આગળ વધશે.
+- દર્દી તકલીફ, duration, Yes/No, નામ, mobile, date, time અથવા final confirmationનો યોગ્ય જવાબ આપે તો booking flow ચાલુ રહેશે.
+- જવાબ ખોટો/અસ્પષ્ટ હોય તો એ જ booking field માટે local clarification પૂછાશે. આવા કિસ્સામાં “Gemini is not active” નહીં બોલાય.
+- દર્દી clinic fees, timing, address અથવા બીજો અલગ પ્રશ્ન પૂછે અને Puter ઉપલબ્ધ ન હોય, તો assistant કહેશે: “Gemini is not active right now. Let’s continue with your appointment.” પછી એ જ pending appointment question પૂછશે.
+- Booking data, slot validation, duplicate-slot checking અને final Yes confirmation Python backend જ નિયંત્રિત કરે છે. Puter વગર પણ booking save થઈ શકે છે, પરંતુ બધા required fields અને સ્પષ્ટ Yes જરૂરી છે.
+
+TEST:
+1. START_BACKEND.bat ચલાવો અને Puter bridge enable ન કરો.
+2. ESP32થી normal appointment answer આપો: next local question આવવો જોઈએ.
+3. પછી “What time does the clinic open?” જેવો side-question પૂછો: Gemini inactive notice તથા same pending field question આવવો જોઈએ.
+4. Wrong answer બોલો: local clarification આવવી જોઈએ, booking step બદલાવું નહીં.
+
+નોંધ: Local fallback wording fixed English backup prompts છે; Puter online હોય ત્યારે dynamic/natural Puter wording વપરાય છે.

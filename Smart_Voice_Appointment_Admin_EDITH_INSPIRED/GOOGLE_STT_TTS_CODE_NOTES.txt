@@ -1,0 +1,7 @@
+ENGLISH-ONLY VOICE SETTINGS
+- SpeechRecognition Google recognizer uses en-IN.
+- gTTS uses English (en).
+- TTS volume is boosted 2x in FFmpeg and protected by a limiter to reduce clipping. If output still sounds quiet, raise MAX98357A supply/amp safely, check speaker wiring and use GAIN configuration per your exact module.
+- Appointment flow: Q1 problem -> Q2 patient name -> Q3 10-digit mobile (spoken digit words supported) -> Q4 date -> Q5 time -> final yes/no confirmation.
+- A simple day such as 25 is interpreted as day 25 of the current month/year in Asia/Kolkata. A past day is rejected and prompts the patient again.
+- Full mobile digits are stored only after affirmative confirmation; CMD conversation logs redact the number.

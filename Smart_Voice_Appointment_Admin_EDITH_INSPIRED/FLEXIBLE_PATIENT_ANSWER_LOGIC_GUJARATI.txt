@@ -1,0 +1,84 @@
+SMART VOICE APPOINTMENT — FLEXIBLE PATIENT ANSWER LOGIC
+======================================================
+
+What this update is designed to do
+----------------------------------
+The patient does not have to use one exact sentence. The backend tries to recognize
+meaning and extract only explicit, high-confidence appointment details. Every extracted
+field is validated again before it changes the booking state.
+
+Examples of supported answer variations
+---------------------------------------
+
+1) Health problem
+   English: "I have a fever", "fever", "my head hurts", "I feel dizzy",
+            "my stomach is hurting", "I need a general check-up".
+   Hindi:   "मुझे बुखार है", "मेरे पेट में दर्द है", "मुझे चक्कर आते हैं".
+   Gujarati:"મને તાવ છે", "માથું દુખે છે", "મને પેટમાં ગેસ થાય છે".
+
+2) Symptom duration
+   English: "since yesterday", "for two days", "around a week", "a few hours".
+   Hindi:   "दो दिन से", "तीन दिन से", "एक हफ्ते से", "कल से".
+   Gujarati:"બે દિવસથી", "છેલ્લા ત્રણ દિવસથી", "એક અઠવાડિયાથી", "ગઈકાલથી".
+
+3) Yes / No fields
+   English: "yes", "yeah", "yep", "no", "nope", "yes please".
+   Gujarati/Romanized: "હા", "હાં", "હા જી", "ha", "haan", "yas", "yash",
+                       "ના", "નહીં", "na", "naa", "nahi", "nahin".
+   Hindi: "हाँ", "हां", "हाँ जी", "नहीं", "ना".
+   A mixed answer such as "yes, but change the date" is not treated as approval.
+
+4) Patient name
+   Labelled: "my name is Riya Patel", "patient name is Amit Shah".
+   Plain: "Riya Patel" when the active question expects the patient name.
+   Gujarati/Hindi labelled phrases are supported where the transcript is recognized.
+
+5) Mobile number
+   Supports a full numeric number, digits spoken one by one, common English digit
+   words, common Romanized/Hindi/Gujarati digit words, Gujarati/Devanagari numerals,
+   and common "double nine..." forms. The final Indian mobile number must have 10 digits.
+   A partial number is not saved; the assistant asks for the missing/complete number.
+   Mobile numbers are stored as text so a leading zero is preserved.
+
+6) Date and time
+   Supports "today", "tomorrow", "day after tomorrow", weekdays, full dates,
+   day numbers for the current month, numeric/spoken time and AM/PM.
+   If the patient says only "10", the assistant asks whether that means 10 AM or 10 PM.
+   Past dates, invalid dates and unavailable/closed slots are not silently accepted.
+
+7) Doctor preference
+   Supports a named doctor ("Dr Patel please"), a preference phrase, and no preference
+   phrases such as "any doctor is fine", "કોઈપણ ડૉક્ટર ચાલશે", "कोई भी डॉक्टर चलेगा".
+
+8) One answer containing multiple details
+   Example: "I have a fever for two days, my name is Jamie Parker, my mobile is
+   9876543210, and I'd like an appointment tomorrow at 10 AM."
+   NLP may extract several explicit fields in one turn; the backend validates each field
+   and then asks the next missing question. This does not skip final confirmation.
+
+9) Patient asks a different question
+   Example: while asked for a date, the patient asks "What time does the clinic open?"
+   The utterance is routed to Puter Gemini if the browser bridge is enabled. After the
+   answer, the same pending appointment field resumes. The side-question is not saved
+   as a date, time, name, or Yes/No answer.
+
+10) Unclear or wrong-type answer
+    If a problem question receives "purple", or a Yes/No question receives "maybe",
+    the backend does not put that value into the field. It asks Gemini for a brief
+    clarification or repeats the pending field without losing already-collected data.
+
+Important limitations
+---------------------
+- Recognition quality depends on what Google Web Speech STT actually transcribes.
+  If the words are misheard, the local NLP cannot guarantee recovery in every case.
+- This NLP module uses local rules/patterns and validation; it is not a trained medical
+  language model and it does not diagnose a patient.
+- Puter Gemini question answering needs the local /puter-bridge browser tab enabled.
+- Booking is only submitted after all required fields validate and the patient gives a
+  clear final confirmation. The configured clinic schedule is demo data until replaced
+  by the hospital's real schedule.
+
+Run local tests
+---------------
+After setup, run TEST_ALL_LOCAL.bat from the project root. It runs the local/mock test
+scripts and stops on failure. It does not make a live Puter/Gemini or microphone test.
